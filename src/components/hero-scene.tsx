@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Icosahedron, MeshDistortMaterial, Torus, Wireframe } from "@react-three/drei";
+import { Float, MeshDistortMaterial, Wireframe } from "@react-three/drei";
 import { Suspense, useRef } from "react";
 import type { Mesh } from "three";
 
@@ -31,18 +31,14 @@ function FloatingShapes() {
     <>
       <Float speed={2} rotationIntensity={1.2} floatIntensity={1.5}>
         <mesh position={[-2.8, 1.2, -1]}>
-          <Torus args={[0.5, 0.12, 16, 64]}>
-            <torusGeometry args={[0.5, 0.12, 16, 64]} />
-          </Torus>
+          <torusGeometry args={[0.5, 0.12, 16, 64]} />
           <meshStandardMaterial color="#3df5c5" emissive="#3df5c5" emissiveIntensity={0.6} wireframe />
         </mesh>
       </Float>
       <Float speed={1.6} rotationIntensity={1} floatIntensity={2}>
         <mesh position={[2.6, -0.8, -0.5]}>
-          <Icosahedron args={[0.55, 0]}>
-            <icosahedronGeometry args={[0.55, 0]} />
-          </Icosahedron>
-          <Wireframe stroke="#ff49db" strokeOpacity={0.9} thickness={0.02} />
+          <icosahedronGeometry args={[0.55, 0]} />
+          <meshStandardMaterial color="#ff49db" emissive="#ff49db" emissiveIntensity={0.6} wireframe />
         </mesh>
       </Float>
       <Float speed={1.2} rotationIntensity={1} floatIntensity={2.2}>

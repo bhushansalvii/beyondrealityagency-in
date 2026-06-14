@@ -190,7 +190,7 @@ function Testimonials() {
 
 const reasons = [
   { icon: Sparkles, title: "Custom-Built", desc: "No templates. Every site designed and coded for your brand." },
-  { icon: Zap, title: "Fast Delivery", desc: "From kickoff to launch in as little as 14 days." },
+  { icon: Zap, title: "Fast Delivery", desc: "From kickoff to launch in as little as 8 days." },
   { icon: Smartphone, title: "Mobile-First", desc: "Pixel-perfect on every device, optimized for thumbs." },
   { icon: Globe, title: "Global Clients", desc: "Serving businesses across India and 12+ countries." },
   { icon: LifeBuoy, title: "Ongoing Support", desc: "We're here after launch — maintenance, updates, growth." },

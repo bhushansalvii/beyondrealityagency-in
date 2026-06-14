@@ -6,7 +6,7 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing — Beyond Reality" },
-      { name: "description", content: "One simple plan: ₹14,999 for a complete custom website. 14-day delivery, mobile responsive, SEO ready." },
+      { name: "description", content: "One simple plan: ₹14,999 for a complete custom website. 8-day delivery, mobile responsive, SEO ready." },
       { property: "og:title", content: "Pricing — Beyond Reality" },
       { property: "og:description", content: "Simple, transparent pricing for world-class web development." },
     ],
@@ -22,7 +22,7 @@ const includes = [
   "Speed optimization",
   "WhatsApp integration",
   "Contact form & email setup",
-  "14-day delivery",
+  "8-day delivery",
 ];
 
 const faqs = [
@@ -76,7 +76,7 @@ function PricingPage() {
                   <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹14,999</span>
                   <span className="pb-3 text-sm text-muted-foreground">one-time</span>
                 </div>
-                <p className="mt-3 text-sm text-muted-foreground">A complete, custom website — designed, built, and launched in 14 days.</p>
+                <p className="mt-3 text-sm text-muted-foreground">A complete, custom website — designed, built, and launched in 8 days.</p>
 
                 <ul className="mt-10 grid gap-3 sm:grid-cols-2">
                   {includes.map((i) => (
@@ -99,14 +99,6 @@ function PricingPage() {
             </div>
           </div>
 
-          <div className="mt-10 rounded-2xl glass p-6 text-center">
-            <p className="font-display text-lg font-bold">
-              50% payment required after preview · Remaining 50% after final publishing
-            </p>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Terms and conditions applied.
-            </p>
-          </div>
         </div>
       </section>
 

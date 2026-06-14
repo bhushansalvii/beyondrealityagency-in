@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { ArrowRight, Sparkles, Zap, Smartphone, Globe, LifeBuoy, Code2, ShoppingBag, LayoutDashboard, Star } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, Smartphone, Globe, LifeBuoy, Code2, ShoppingBag, Star } from "lucide-react";
 import { TiltCard } from "@/components/tilt-card";
 
 const HeroScene = lazy(() => import("@/components/hero-scene").then(m => ({ default: m.HeroScene })));
@@ -116,8 +116,7 @@ function WhoWeAre() {
 
 const services = [
   { icon: Code2, title: "Business Websites", desc: "Custom sites for restaurants, clinics, salons, portfolios & landing pages." },
-  { icon: ShoppingBag, title: "E-Commerce", desc: "Online stores with payments, inventory & catalog management built in." },
-  { icon: LayoutDashboard, title: "Web Apps", desc: "Dashboards, booking systems & CRM portals tailored to your workflow." },
+  { icon: ShoppingBag, title: "E-Commerce", desc: "Online stores with products, cart, checkout & catalog management built in." },
 ];
 
 function ServicesSnapshot() {
@@ -133,7 +132,7 @@ function ServicesSnapshot() {
             All Services <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {services.map((s) => (
             <TiltCard key={s.title} className="rounded-3xl">
               <div className="h-full rounded-3xl glass-strong p-8">

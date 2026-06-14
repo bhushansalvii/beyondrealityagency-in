@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin, Twitter, Mail, MessageCircle } from "lucide-react";
+import logo from "@/assets/beyond-reality-logo.jpg.asset.json";
 
 export function SiteFooter() {
   return (
@@ -9,10 +10,14 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-xl border border-dashed border-white/30 text-[9px] font-bold uppercase tracking-wider text-white/70">
-                LOGO
+              <img
+                src={logo.url}
+                alt="Beyond Reality Agency logo"
+                className="h-12 w-12 rounded-full object-cover ring-1 ring-white/15"
+              />
+              <div className="font-display text-xl font-bold bg-[image:var(--gradient-aurora)] bg-clip-text text-transparent">
+                Beyond Reality
               </div>
-              <div className="font-display text-xl font-bold">Beyond Reality</div>
             </div>
             <p className="mt-4 max-w-md text-sm text-muted-foreground">
               An AI-powered web development agency building cutting-edge digital experiences for local

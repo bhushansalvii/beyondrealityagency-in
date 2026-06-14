@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Briefcase, ShoppingCart, Layers, Wrench, Check, Clock } from "lucide-react";
+import { ArrowRight, Briefcase, ShoppingCart, Check, Clock, ExternalLink } from "lucide-react";
 import { TiltCard } from "@/components/tilt-card";
 
 export const Route = createFileRoute("/services")({
@@ -23,7 +23,7 @@ const categories = [
         name: "Custom Business Website",
         desc: "A bespoke marketing site that captures your brand and converts visitors into customers.",
         includes: ["Up to 10 custom pages", "Mobile responsive", "SEO setup", "Contact form & WhatsApp"],
-        time: "14 days",
+        time: "8 days",
       },
       {
         name: "Landing Page",
@@ -35,13 +35,13 @@ const categories = [
         name: "Portfolio Site",
         desc: "Showcase your work with cinematic galleries and immersive case studies.",
         includes: ["Project case studies", "Image & video galleries", "About & contact", "Smooth animations"],
-        time: "10 days",
+        time: "8 days",
       },
       {
         name: "Restaurant / Clinic / Salon",
         desc: "Industry-tailored websites with menus, services, booking and WhatsApp orders.",
         includes: ["Menu / service pages", "Booking enquiries", "Maps & hours", "WhatsApp integration"],
-        time: "10 days",
+        time: "8 days",
       },
     ],
   },
@@ -59,81 +59,24 @@ const categories = [
         name: "Product Catalog Site",
         desc: "Beautiful catalog browsing without the full checkout — perfect for B2B inquiries.",
         includes: ["Category navigation", "Search & filters", "Enquiry forms", "WhatsApp ordering"],
-        time: "14 days",
-      },
-      {
-        name: "Payment Integration",
-        desc: "Add Razorpay, Stripe, PayPal or any local gateway to your existing site.",
-        includes: ["Gateway setup", "Webhook handling", "Test & live keys", "Receipts & emails"],
-        time: "5 days",
-      },
-      {
-        name: "Inventory Management",
-        desc: "Stock tracking, low-stock alerts, and admin tools to keep your store organized.",
-        includes: ["Admin dashboard", "Stock alerts", "Variant tracking", "Reports export"],
-        time: "10 days",
+        time: "8 days",
       },
     ],
   },
+];
+
+const projects = [
   {
-    icon: Layers,
-    category: "Web Apps",
-    services: [
-      {
-        name: "Custom Web Application",
-        desc: "Tailor-made software for your business logic — built modern, fast, and scalable.",
-        includes: ["Discovery & wireframes", "Custom backend & DB", "Auth & roles", "Deployment"],
-        time: "30 days",
-      },
-      {
-        name: "Admin Dashboard",
-        desc: "Manage your business with a clean, real-time dashboard built for your data.",
-        includes: ["Custom charts & KPIs", "User management", "Export tools", "Responsive layout"],
-        time: "21 days",
-      },
-      {
-        name: "Booking System",
-        desc: "Online appointments, calendar sync, reminders and confirmations.",
-        includes: ["Calendar & slots", "Email / SMS reminders", "Admin panel", "Payment option"],
-        time: "21 days",
-      },
-      {
-        name: "CRM Portal",
-        desc: "Track leads, customers, deals and tasks — your own private CRM.",
-        includes: ["Leads & pipeline", "Notes & tasks", "User roles", "Reports"],
-        time: "30 days",
-      },
-    ],
+    name: "Glow Lab Clinic",
+    category: "Clinic Website",
+    desc: "A modern, conversion-focused clinic site with bookings, services and a polished brand experience.",
+    url: "https://glow-lab-clinic.lovable.app/",
   },
   {
-    icon: Wrench,
-    category: "Website Maintenance",
-    services: [
-      {
-        name: "Speed Optimization",
-        desc: "Make your site load in under 2 seconds. Better UX, better SEO, better conversions.",
-        includes: ["Lighthouse audit", "Image & code optimization", "Caching & CDN", "Before/after report"],
-        time: "5 days",
-      },
-      {
-        name: "Bug Fixing",
-        desc: "Squash bugs across any stack — fast turnaround, transparent reporting.",
-        includes: ["Issue triage", "Root cause fix", "Regression testing", "Documentation"],
-        time: "3 days",
-      },
-      {
-        name: "Website Redesign",
-        desc: "Modernize your existing site with a fresh, conversion-focused redesign.",
-        includes: ["Design system", "New pages", "Content migration", "Launch support"],
-        time: "21 days",
-      },
-      {
-        name: "Hosting & Security",
-        desc: "Hosting setup, SSL, backups, monitoring and ongoing security updates.",
-        includes: ["Hosting setup", "SSL & domain", "Daily backups", "Security patches"],
-        time: "3 days",
-      },
-    ],
+    name: "Billie Gym — AI Voice Agent",
+    category: "AI Voice Assistant",
+    desc: "An AI-powered voice agent built for a fitness brand — handles enquiries, bookings and member support.",
+    url: "https://billie-gym-assistant.lovable.app/",
   },
 ];
 
@@ -147,7 +90,7 @@ function ServicesPage() {
             Web development, <span className="text-aurora">elevated.</span>
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
-            From a single landing page to full custom web apps — every project is designed, coded
+            From a single landing page to full e-commerce stores — every project is designed, coded
             and shipped by us. Pick a service or talk to us about something custom.
           </p>
         </div>
@@ -197,6 +140,41 @@ function ServicesPage() {
           </div>
         </section>
       ))}
+
+      <section className="relative py-24">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="text-center">
+            <span className="text-xs uppercase tracking-[0.3em] text-aurora-teal">Our Projects</span>
+            <h2 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
+              View our <span className="text-aurora">live work.</span>
+            </h2>
+            <p className="mt-4 text-sm text-muted-foreground max-w-xl mx-auto">
+              A glimpse at the products we've shipped — explore them live.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+            {projects.map((p) => (
+              <TiltCard key={p.name} className="rounded-3xl" intensity={6}>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl glass-strong p-8 transition hover:glow-ring"
+                >
+                  <div className="absolute -top-16 -right-16 h-44 w-44 rounded-full bg-aurora-magenta/20 blur-3xl transition-opacity opacity-60 group-hover:opacity-100" />
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-aurora-teal">{p.category}</span>
+                  <h3 className="mt-3 font-display text-2xl font-bold">{p.name}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">{p.desc}</p>
+                  <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-aurora-teal">
+                    Visit live site <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </a>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

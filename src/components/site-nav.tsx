@@ -2,6 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/beyond-reality-logo.jpg.asset.json";
+
+
 
 const links = [
   { to: "/", label: "Home" },
@@ -35,16 +38,17 @@ export function SiteNav() {
             scrolled ? "glass-strong" : "glass"
           )}
         >
-          <Link to="/" className="flex items-center gap-3 shrink-0">
-            <div
-              className="grid h-10 w-10 place-items-center rounded-xl border border-dashed border-white/30 text-[9px] font-bold uppercase tracking-wider text-white/70"
-              aria-label="Your logo here"
-            >
-              LOGO
-            </div>
-            <div className="hidden sm:flex flex-col leading-tight">
-              <span className="font-display text-sm font-bold tracking-tight">Beyond Reality</span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Agency</span>
+          <Link to="/" className="flex items-center gap-2.5 shrink-0">
+            <img
+              src={logo.url}
+              alt="Beyond Reality Agency logo"
+              className="h-10 w-10 rounded-full object-cover ring-1 ring-white/15 shadow-glow"
+            />
+            <div className="flex flex-col leading-tight">
+              <span className="font-display text-base font-bold tracking-tight bg-[image:var(--gradient-aurora)] bg-clip-text text-transparent whitespace-nowrap">
+                Beyond Reality
+              </span>
+              <span className="text-[9px] uppercase tracking-[0.25em] text-muted-foreground">Agency</span>
             </div>
           </Link>
 

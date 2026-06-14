@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: "What if I'm not satisfied with the preview?",
-    a: "If the initial preview doesn't meet expectations, we'll revise it until you're happy — or you can walk away before the 50% milestone payment. No risk.",
+    a: "If the initial preview doesn't meet expectations, we'll revise it until you're happy. No risk.",
   },
 ];
 

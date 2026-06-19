@@ -1,0 +1,16 @@
+name = "beyond-reality"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# TanStack Start (nitro cloudflare-module preset) outputs the Worker entry and
+# static assets under .output/ — main is the server bundle, assets/public are
+# served as static files by Cloudflare.
+main = ".output/server/index.mjs"
+
+[assets]
+directory = ".output/public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[observability]
+enabled = true

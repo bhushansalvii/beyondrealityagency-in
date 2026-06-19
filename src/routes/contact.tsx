@@ -82,7 +82,6 @@ function ContactPage() {
                   <Field label="WhatsApp number" name="whatsapp" type="tel" error={errors.whatsapp} />
                   <Field label="Country" name="country" error={errors.country} />
                   <SelectField label="Project type" name="projectType" options={projectTypes} error={errors.projectType} />
-                  <SelectField label="Budget range" name="budget" options={budgets} error={errors.budget} />
                 </div>
                 <div>
                   <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-muted-foreground">Project description</label>
@@ -116,7 +115,7 @@ function ContactPage() {
                 </a>
                 <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 group">
                   <MessageCircle className="mt-0.5 h-4 w-4 text-[#25D366]" />
-                  <span className="group-hover:text-[#25D366] transition">+91 00000 00000</span>
+                  <span className="group-hover:text-[#25D366] transition">+91 8805878197</span>
                 </a>
               </div>
             </div>

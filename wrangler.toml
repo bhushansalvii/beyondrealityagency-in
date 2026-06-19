@@ -2,9 +2,9 @@ name = "beyond-reality"
 compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]
 
-# TanStack Start (nitro cloudflare-module preset) outputs the Worker entry and
-# static assets under .output/ — main is the server bundle, assets/public are
-# served as static files by Cloudflare.
+# Nitro's `cloudflare-module` preset (configured in vite.config.ts) emits a
+# Worker module bundle plus static client assets under `.output/` during
+# `vite build`. wrangler reads from those paths to deploy.
 main = ".output/server/index.mjs"
 
 [assets]

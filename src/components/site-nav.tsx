@@ -40,7 +40,7 @@ export function SiteNav() {
         >
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
             <img
-              src={logo.url}
+              src={logo}
               alt="Beyond Reality Agency logo"
               className="h-10 w-10 rounded-full object-cover ring-1 ring-white/15 shadow-glow"
             />

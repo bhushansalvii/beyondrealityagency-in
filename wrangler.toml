@@ -6,8 +6,10 @@ compatibility_flags = ["nodejs_compat"]
 # The server entry point and static assets are emitted under `dist/`
 main = "dist/server/server.js"
 
-[site]
-bucket = "./dist/client"
+[assets]
+directory = "./dist/client"
+binding = "ASSETS"
+
 
 [observability]
 enabled = true

@@ -1,0 +1,16 @@
+name = "beyond-reality"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Nitro's `cloudflare-module` preset (configured in vite.config.ts) emits a
+# Worker module bundle plus static client assets under `.output/` during
+# `vite build`. wrangler reads from those paths to deploy.
+main = ".output/server/index.mjs"
+
+[assets]
+directory = ".output/public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[observability]
+enabled = true

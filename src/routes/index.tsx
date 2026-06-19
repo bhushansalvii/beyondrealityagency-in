@@ -21,7 +21,6 @@ function Home() {
   return (
     <>
       <Hero />
-      <TrustBar />
       <WhoWeAre />
       <ServicesSnapshot />
       <Testimonials />
@@ -65,32 +64,6 @@ function Hero() {
       </div>
       <div className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-muted-foreground/70">
         Scroll to explore
-      </div>
-    </section>
-  );
-}
-
-const stats = [
-  { n: "12+", l: "Countries Served" },
-  { n: "150+", l: "Websites Delivered" },
-  { n: "98%", l: "Client Satisfaction" },
-  { n: "5+", l: "Years In Business" },
-];
-
-function TrustBar() {
-  return (
-    <section className="relative py-20">
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="rounded-3xl glass-strong p-8 sm:p-12">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.l} className="text-center">
-                <div className="font-display text-4xl font-bold text-aurora sm:text-5xl">{s.n}</div>
-                <div className="mt-2 text-xs uppercase tracking-[0.18em] text-muted-foreground">{s.l}</div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -70,7 +70,7 @@ const projects = [
     name: "Glow Lab Clinic",
     category: "Clinic Website",
     desc: "A modern, conversion-focused clinic site with bookings, services and a polished brand experience.",
-    url: "https://glow-lab-clinic.lovable.app/",
+    url: "https://glow-lab-clinic.bhushansalvii19.workers.dev",
   },
   {
     name: "Billie Gym — AI Voice Agent",

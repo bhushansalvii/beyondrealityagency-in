@@ -72,10 +72,16 @@ function PricingPage() {
                 <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-aurora-teal">
                   <Sparkles className="h-3 w-3" /> Beyond Reality Web Package
                 </div>
-                <div className="mt-6 flex items-end gap-3">
-                  <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹14,999</span>
-                  <span className="pb-3 text-sm text-muted-foreground">one-time</span>
-                </div>
+                <div className="mt-6">
+  <div className="font-display text-3xl font-bold text-aurora opacity-70 line-through sm:text-4xl">
+    ₹45,000
+  </div>
+  <div className="flex items-end gap-3">
+    <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹14,999</span>
+    <span className="pb-3 text-sm text-muted-foreground">one-time</span>
+  </div>
+</div>
+
                 <p className="mt-3 text-sm text-muted-foreground">A complete, custom website — designed, built, and launched in 8 days.</p>
 
                 <ul className="mt-10 grid gap-3 sm:grid-cols-2">

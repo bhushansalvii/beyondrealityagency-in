@@ -1,0 +1,20 @@
+import { createFileRoute } from '@tanstack/react-router'
+import ServiceCard from '../components/ServiceCard'
+
+export const Route = createFileRoute('/voice-agents')({ component: Page })
+
+function Page() {
+  return (
+    <section className="bg-[#0a0a0f] min-h-screen py-20 px-6">
+      <div className="max-w-md mx-auto">
+        <ServiceCard
+          badge="AI VOICE AGENTS"
+          title="AI Voice Agents"
+          tagline="AI that answers calls and books clients for you."
+          items={["AI receptionists", "Appointment booking", "Lead qualification"]}
+          whatsappText="Hi%2C%20I%27m%20interested%20in%20AI%20Voice%20Agents"
+        />
+      </div>
+    </section>
+  )
+}

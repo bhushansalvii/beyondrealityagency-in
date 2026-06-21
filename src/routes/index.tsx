@@ -8,10 +8,10 @@ const HeroScene = lazy(() => import("@/components/hero-scene").then(m => ({ defa
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Beyond Reality — AI-Powered Web Development Agency" },
-      { name: "description", content: "Futuristic web development for local businesses across India and international clients. Custom sites, e-commerce, web apps." },
-      { property: "og:title", content: "Beyond Reality — AI-Powered Web Development Agency" },
-      { property: "og:description", content: "We build websites that go beyond reality." },
+      { title: "Beyond Reality — AI-POWERED DIGITAL AGENCY" },
+      { name: "description", content: "Beyond Reality is a futuristic digital studio building websites, AI voice agents, automation, and AI-powered ad creatives for local businesses across India and clients worldwide." },
+      { property: "og:title", content: "Beyond Reality — AI-POWERED DIGITAL AGENCY" },
+      { property: "og:description", content: "We build Content that go beyond reality." },
     ],
   }),
   component: Home,

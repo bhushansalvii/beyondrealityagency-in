@@ -1,0 +1,20 @@
+import { createFileRoute } from '@tanstack/react-router'
+import ServiceCard from '../components/ServiceCard'
+
+export const Route = createFileRoute('/websites')({ component: Page })
+
+function Page() {
+  return (
+    <section className="bg-[#0a0a0f] min-h-screen py-20 px-6">
+      <div className="max-w-md mx-auto">
+        <ServiceCard
+          badge="WEBSITES"
+          title="Websites"
+          tagline="Fast, modern websites built to convert."
+          items={["Business websites", "Landing pages", "Booking systems"]}
+          whatsappText="Hi%2C%20I%27m%20interested%20in%20Websites"
+        />
+      </div>
+    </section>
+  )
+}

@@ -1,4 +1,4 @@
-iimport { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import ServiceCard from '../components/ServiceCard'
 
 export const Route = createFileRoute('/chatbots')({ component: Page })

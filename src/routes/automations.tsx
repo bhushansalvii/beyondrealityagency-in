@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import ServiceCard from '../components/ServiceCard'
 
-export const Route = createFileRoute('/automation')({ component: Page })
+export const Route = createFileRoute('/automations')({ component: Page })
 
 function Page() {
   return (

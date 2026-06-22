@@ -16,6 +16,7 @@ import { Route as UgcAdsRouteImport } from './routes/ugc-ads'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as LogoDesignRouteImport } from './routes/logo-design'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ChatbotsRouteImport } from './routes/chatbots'
 import { Route as AutomationRouteImport } from './routes/automation'
@@ -56,6 +57,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LogoDesignRoute = LogoDesignRouteImport.update({
+  id: '/logo-design',
+  path: '/logo-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/automation': typeof AutomationRoute
   '/chatbots': typeof ChatbotsRoute
   '/contact': typeof ContactRoute
+  '/logo-design': typeof LogoDesignRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/automation': typeof AutomationRoute
   '/chatbots': typeof ChatbotsRoute
   '/contact': typeof ContactRoute
+  '/logo-design': typeof LogoDesignRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/automation': typeof AutomationRoute
   '/chatbots': typeof ChatbotsRoute
   '/contact': typeof ContactRoute
+  '/logo-design': typeof LogoDesignRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/automation'
     | '/chatbots'
     | '/contact'
+    | '/logo-design'
     | '/pricing'
     | '/services'
     | '/sitemap.xml'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/automation'
     | '/chatbots'
     | '/contact'
+    | '/logo-design'
     | '/pricing'
     | '/services'
     | '/sitemap.xml'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/automation'
     | '/chatbots'
     | '/contact'
+    | '/logo-design'
     | '/pricing'
     | '/services'
     | '/sitemap.xml'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   AutomationRoute: typeof AutomationRoute
   ChatbotsRoute: typeof ChatbotsRoute
   ContactRoute: typeof ContactRoute
+  LogoDesignRoute: typeof LogoDesignRoute
   PricingRoute: typeof PricingRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/logo-design': {
+      id: '/logo-design'
+      path: '/logo-design'
+      fullPath: '/logo-design'
+      preLoaderRoute: typeof LogoDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   AutomationRoute: AutomationRoute,
   ChatbotsRoute: ChatbotsRoute,
   ContactRoute: ContactRoute,
+  LogoDesignRoute: LogoDesignRoute,
   PricingRoute: PricingRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

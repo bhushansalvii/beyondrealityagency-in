@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WebsitesRouteImport } from './routes/websites'
 import { Route as VoiceAgentsRouteImport } from './routes/voice-agents'
+import { Route as VideoProductionRouteImport } from './routes/video-production'
 import { Route as UgcAdsRouteImport } from './routes/ugc-ads'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -28,6 +29,11 @@ const WebsitesRoute = WebsitesRouteImport.update({
 const VoiceAgentsRoute = VoiceAgentsRouteImport.update({
   id: '/voice-agents',
   path: '/voice-agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoProductionRoute = VideoProductionRouteImport.update({
+  id: '/video-production',
+  path: '/video-production',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UgcAdsRoute = UgcAdsRouteImport.update({
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ugc-ads': typeof UgcAdsRoute
+  '/video-production': typeof VideoProductionRoute
   '/voice-agents': typeof VoiceAgentsRoute
   '/websites': typeof WebsitesRoute
 }
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ugc-ads': typeof UgcAdsRoute
+  '/video-production': typeof VideoProductionRoute
   '/voice-agents': typeof VoiceAgentsRoute
   '/websites': typeof WebsitesRoute
 }
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ugc-ads': typeof UgcAdsRoute
+  '/video-production': typeof VideoProductionRoute
   '/voice-agents': typeof VoiceAgentsRoute
   '/websites': typeof WebsitesRoute
 }
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/ugc-ads'
+    | '/video-production'
     | '/voice-agents'
     | '/websites'
   fileRoutesByTo: FileRoutesByTo
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/ugc-ads'
+    | '/video-production'
     | '/voice-agents'
     | '/websites'
   id:
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/ugc-ads'
+    | '/video-production'
     | '/voice-agents'
     | '/websites'
   fileRoutesById: FileRoutesById
@@ -156,6 +168,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UgcAdsRoute: typeof UgcAdsRoute
+  VideoProductionRoute: typeof VideoProductionRoute
   VoiceAgentsRoute: typeof VoiceAgentsRoute
   WebsitesRoute: typeof WebsitesRoute
 }
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/voice-agents'
       fullPath: '/voice-agents'
       preLoaderRoute: typeof VoiceAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-production': {
+      id: '/video-production'
+      path: '/video-production'
+      fullPath: '/video-production'
+      preLoaderRoute: typeof VideoProductionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ugc-ads': {
@@ -244,6 +264,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   UgcAdsRoute: UgcAdsRoute,
+  VideoProductionRoute: VideoProductionRoute,
   VoiceAgentsRoute: VoiceAgentsRoute,
   WebsitesRoute: WebsitesRoute,
 }

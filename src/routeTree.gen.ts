@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WebsitesRouteImport } from './routes/websites'
 import { Route as VoiceAgentsRouteImport } from './routes/voice-agents'
+import { Route as UgcAdsRouteImport } from './routes/ugc-ads'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -25,6 +26,11 @@ const WebsitesRoute = WebsitesRouteImport.update({
 const VoiceAgentsRoute = VoiceAgentsRouteImport.update({
   id: '/voice-agents',
   path: '/voice-agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UgcAdsRoute = UgcAdsRouteImport.update({
+  id: '/ugc-ads',
+  path: '/ugc-ads',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/ugc-ads': typeof UgcAdsRoute
   '/voice-agents': typeof VoiceAgentsRoute
   '/websites': typeof WebsitesRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/ugc-ads': typeof UgcAdsRoute
   '/voice-agents': typeof VoiceAgentsRoute
   '/websites': typeof WebsitesRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/ugc-ads': typeof UgcAdsRoute
   '/voice-agents': typeof VoiceAgentsRoute
   '/websites': typeof WebsitesRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/services'
     | '/sitemap.xml'
+    | '/ugc-ads'
     | '/voice-agents'
     | '/websites'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/services'
     | '/sitemap.xml'
+    | '/ugc-ads'
     | '/voice-agents'
     | '/websites'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/services'
     | '/sitemap.xml'
+    | '/ugc-ads'
     | '/voice-agents'
     | '/websites'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  UgcAdsRoute: typeof UgcAdsRoute
   VoiceAgentsRoute: typeof VoiceAgentsRoute
   WebsitesRoute: typeof WebsitesRoute
 }
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/voice-agents'
       fullPath: '/voice-agents'
       preLoaderRoute: typeof VoiceAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ugc-ads': {
+      id: '/ugc-ads'
+      path: '/ugc-ads'
+      fullPath: '/ugc-ads'
+      preLoaderRoute: typeof UgcAdsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  UgcAdsRoute: UgcAdsRoute,
   VoiceAgentsRoute: VoiceAgentsRoute,
   WebsitesRoute: WebsitesRoute,
 }

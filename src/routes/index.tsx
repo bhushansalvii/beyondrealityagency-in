@@ -54,14 +54,6 @@ function Hero() {
             automation, and AI-powered ad creatives for local businesses across India and clients
             worldwide.
           </p>
-          <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] sm:text-7xl md:text-8xl">
-            We build websites <br />
-            <span className="text-aurora">beyond reality.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
-            Beyond Reality is a futuristic web development studio crafting fast, beautiful,
-            conversion-focused experiences for local businesses across India and clients worldwide.
-          </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="#work" className="group inline-flex items-center gap-2 rounded-full glass-strong px-6 py-3.5 font-semibold transition hover:bg-white/10">
               See Our Work <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

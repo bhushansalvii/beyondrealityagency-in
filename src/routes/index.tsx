@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { ArrowRight, Sparkles, Zap, Smartphone, Globe, LifeBuoy, Code2, ShoppingBag, Star, Phone, Megaphone, MessageSquare, Workflow, Video, PenTool } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, Smartphone, Globe, LifeBuoy, Code2, ShoppingBag, Star, Phone, Megaphone, MessageSquare, Workflow, Video, PenTool, ExternalLink } from "lucide-react";
 import { TiltCard } from "@/components/tilt-card";
 
 const HeroScene = lazy(() => import("@/components/hero-scene").then(m => ({ default: m.HeroScene })));
@@ -175,6 +175,7 @@ const testimonials = [
   { name: "Priya Sharma", biz: "Boutique Owner", country: "India", text: "Our new website tripled enquiries in the first month. The design is stunning." },
   { name: "Marcus Holden", biz: "Café Founder", country: "UK", text: "Beyond Reality delivered in 12 days. Fast, professional, and the result blew us away." },
   { name: "Aisha Khan", biz: "Clinic Director", country: "UAE", text: "Booking system is flawless. Our patients love how easy it is to schedule appointments." },
+  { name: "Glow Lab Clinic", biz: "Skincare & Aesthetics", country: "India", text: "A sleek, fast website that brings their clinic experience online.", link: "https://glow-lab-clinic.bhushansalvii19.workers.dev/" },
 ];
 
 function Testimonials() {
@@ -185,18 +186,23 @@ function Testimonials() {
           <span className="text-xs uppercase tracking-[0.3em] text-aurora-teal">Loved worldwide</span>
           <h2 className="mt-3 font-display text-4xl font-bold sm:text-5xl">Clients who went beyond.</h2>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {testimonials.map((t) => (
-            <div key={t.name} className="rounded-3xl glass-strong p-8">
+            <div key={t.name} className="flex flex-col rounded-3xl glass-strong p-8">
               <div className="flex gap-1 text-aurora-teal">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
               </div>
               <p className="mt-4 text-sm leading-relaxed text-foreground/90">"{t.text}"</p>
-              <div className="mt-6 border-t border-white/10 pt-4">
+              <div className="mt-auto border-t border-white/10 pt-4">
                 <div className="font-semibold">{t.name}</div>
                 <div className="text-xs text-muted-foreground">{t.biz} · {t.country}</div>
+                {t.link && (
+                  <a href={t.link} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-aurora-teal hover:underline">
+                    View live site <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
               </div>
             </div>
           ))}

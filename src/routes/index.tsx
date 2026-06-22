@@ -43,8 +43,17 @@ function Hero() {
       <div className="relative mx-auto w-full max-w-7xl px-4">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-aurora-teal">
-            <Sparkles className="h-3.5 w-3.5" /> AI-Powered Web Agency
+            <Sparkles className="h-3.5 w-3.5" /> AI-Powered Digital Agency
           </div>
+          <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] sm:text-7xl md:text-8xl">
+            We build businesses <br />
+            <span className="text-aurora">beyond reality.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
+            Beyond Reality is a futuristic digital studio building websites, AI voice agents,
+            automation, and AI-powered ad creatives for local businesses across India and clients
+            worldwide.
+          </p>
           <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] sm:text-7xl md:text-8xl">
             We build websites <br />
             <span className="text-aurora">beyond reality.</span>

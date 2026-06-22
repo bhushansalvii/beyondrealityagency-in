@@ -81,7 +81,7 @@ export function SiteNav() {
               Get a Quote
             </Link>
             <button
-              className="md:hidden grid h-10 w-10 place-items-center rounded-xl glass"
+              className="lg:hidden grid h-10 w-10 place-items-center rounded-xl glass"
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
             >
@@ -91,7 +91,7 @@ export function SiteNav() {
         </nav>
 
         {open && (
-          <div className="md:hidden mt-2 rounded-2xl glass-strong p-4 animate-fade-in">
+          <div className="lg:hidden mt-2 rounded-2xl glass-strong p-4 animate-fade-in">
             <div className="flex flex-col gap-1">
               {links.map((l) => (
                 <Link

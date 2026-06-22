@@ -21,6 +21,7 @@ function Home() {
   return (
     <>
       <Hero />
+      <WhatWeDo />
       <WhoWeAre />
       <ServicesSnapshot />
       <Testimonials />

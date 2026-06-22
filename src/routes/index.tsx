@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { ArrowRight, Sparkles, Zap, Smartphone, Globe, LifeBuoy, Code2, ShoppingBag, Star } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, Smartphone, Globe, LifeBuoy, Code2, ShoppingBag, Star, Phone, Megaphone, MessageSquare, Workflow, Video, PenTool } from "lucide-react";
 import { TiltCard } from "@/components/tilt-card";
 
 const HeroScene = lazy(() => import("@/components/hero-scene").then(m => ({ default: m.HeroScene })));
@@ -21,6 +21,7 @@ function Home() {
   return (
     <>
       <Hero />
+      <WhatWeDo />
       <WhoWeAre />
       <ServicesSnapshot />
       <Testimonials />
@@ -42,15 +43,16 @@ function Hero() {
       <div className="relative mx-auto w-full max-w-7xl px-4">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-aurora-teal">
-            <Sparkles className="h-3.5 w-3.5" /> AI-Powered Web Agency
+            <Sparkles className="h-3.5 w-3.5" /> AI-Powered Digital Agency
           </div>
           <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] sm:text-7xl md:text-8xl">
-            We build websites <br />
+            We build businesses <br />
             <span className="text-aurora">beyond reality.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
-            Beyond Reality is a futuristic web development studio crafting fast, beautiful,
-            conversion-focused experiences for local businesses across India and clients worldwide.
+            Beyond Reality is a futuristic digital studio building websites, AI voice agents,
+            automation, and AI-powered ad creatives for local businesses across India and clients
+            worldwide.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="#work" className="group inline-flex items-center gap-2 rounded-full glass-strong px-6 py-3.5 font-semibold transition hover:bg-white/10">
@@ -82,6 +84,49 @@ function WhoWeAre() {
           We blend design, AI, and engineering to deliver web experiences that feel a generation ahead —
           built fast, optimized for conversions, and made to scale with you.
         </p>
+      </div>
+    </section>
+  );
+}
+
+const whatWeDo = [
+  { icon: Globe, title: "Websites", to: "/websites", desc: "Fast, modern websites built to convert." },
+  { icon: Phone, title: "AI Voice Agents", to: "/voice-agents", desc: "AI that answers calls and books clients." },
+  { icon: Megaphone, title: "AI UGC Ads", to: "/ugc-ads", desc: "Scroll-stopping ad creatives, made with AI." },
+  { icon: MessageSquare, title: "AI Chatbots", to: "/chatbots", desc: "Always-on chat support for your business." },
+  { icon: Workflow, title: "AI Automation", to: "/automation", desc: "Save hours with automated workflows." },
+  { icon: Video, title: "AI Video Production", to: "/video-production", desc: "High-quality video content, AI-produced." },
+  { icon: PenTool, title: "Logo Design", to: "/logo-design", desc: "A brand identity that stands out." },
+] as const;
+
+function WhatWeDo() {
+  return (
+    <section className="relative py-20">
+      <div className="mx-auto max-w-7xl px-4">
+        <div className="text-center">
+          <span className="text-xs uppercase tracking-[0.3em] text-aurora-teal">What we do</span>
+          <h2 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
+            Seven services. <span className="text-aurora">One studio.</span>
+          </h2>
+        </div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {whatWeDo.map((s) => (
+            <Link
+              key={s.title}
+              to={s.to}
+              className="group rounded-2xl glass p-6 transition hover:glass-strong hover:-translate-y-0.5"
+            >
+              <div className="grid h-10 w-10 place-items-center rounded-xl bg-[image:var(--gradient-aurora-soft)] text-white shadow-glow">
+                <s.icon className="h-4 w-4" />
+              </div>
+              <h3 className="mt-4 font-display text-lg font-bold">{s.title}</h3>
+              <p className="mt-2 text-xs text-muted-foreground">{s.desc}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-aurora-teal">
+                Learn more <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

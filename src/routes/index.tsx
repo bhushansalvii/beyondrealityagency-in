@@ -175,6 +175,7 @@ const testimonials = [
   { name: "Priya Sharma", biz: "Boutique Owner", country: "India", text: "Our new website tripled enquiries in the first month. The design is stunning." },
   { name: "Marcus Holden", biz: "Café Founder", country: "UK", text: "Beyond Reality delivered in 12 days. Fast, professional, and the result blew us away." },
   { name: "Aisha Khan", biz: "Clinic Director", country: "UAE", text: "Booking system is flawless. Our patients love how easy it is to schedule appointments." },
+  { name: "Glow Lab Clinic", biz: "Skincare & Aesthetics", country: "India", text: "A sleek, fast website that brings their clinic experience online.", link: "https://glow-lab-clinic.bhushansalvii19.workers.dev/" },
 ];
 
 function Testimonials() {

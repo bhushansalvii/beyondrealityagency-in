@@ -9,6 +9,13 @@ import logo from "@/assets/beyond-reality-logo.jpg";
 const links = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
+  { to: "/websites", label: "Websites" },
+  { to: "/voice-agents", label: "Voice Agents" },
+  { to: "/ugc-ads", label: "UGC Ads" },
+  { to: "/chatbots", label: "Chatbots" },
+  { to: "/automation", label: "Automation" },
+  { to: "/video-production", label: "Video" },
+  { to: "/logo-design", label: "Logo" },
   { to: "/pricing", label: "Pricing" },
   { to: "/contact", label: "Contact" },
 ] as const;

@@ -59,12 +59,12 @@ export function SiteNav() {
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
-                className="rounded-full px-4 py-2 text-sm text-foreground/80 transition-colors hover:text-foreground"
+                className="rounded-full px-2.5 py-2 text-xs text-foreground/80 transition-colors hover:text-foreground"
                 activeProps={{ className: "text-foreground bg-white/5" }}
                 activeOptions={{ exact: l.to === "/" }}
               >

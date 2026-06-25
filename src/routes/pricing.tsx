@@ -6,7 +6,7 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing — Beyond Reality" },
-      { name: "description", content: "One simple plan: ₹14,999 for a complete custom website. 8-day delivery, mobile responsive, SEO ready." },
+      { name: "description", content: "One simple plan: ₹7499 for a complete custom website. 8-day delivery, mobile responsive, SEO ready." },
       { property: "og:title", content: "Pricing — Beyond Reality" },
       { property: "og:description", content: "Simple, transparent pricing for world-class web development." },
     ],
@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: "Is hosting included in the price?",
-    a: "Hosting is not included in the ₹14,999 package, but we'll help you set up affordable hosting (typically ₹2,000–₹6,000/year depending on your needs).",
+    a: "Hosting is not included in the ₹7499 package,Yes It Is Included But For Limited Period";
   },
   {
     q: "What happens after delivery?",

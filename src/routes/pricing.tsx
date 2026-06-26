@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: "Is hosting included in the price?",
-    a: "Hosting is not included in the ₹7499 package,Yes It Is Included But For Limited Period";
+    a: "Hosting is not included in the ₹7499 package,Yes It Is Included But For Limited Period.",
   },
   {
     q: "What happens after delivery?",

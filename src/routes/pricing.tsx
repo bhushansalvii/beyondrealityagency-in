@@ -18,7 +18,6 @@ const includes = [
   "Custom designed website",
   "Up to 10 pages",
   "Fully mobile responsive",
-  "SEO setup & meta tags",
   "Speed optimization",
   "WhatsApp integration",
   "Contact form & email setup",
@@ -74,10 +73,10 @@ function PricingPage() {
                 </div>
                 <div className="mt-6">
   <div className="font-display text-3xl font-bold text-aurora opacity-70 line-through sm:text-4xl">
-    ₹45,000
+    ₹50,000
   </div>
   <div className="flex items-end gap-3">
-    <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹14,999</span>
+    <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹7499</span>
     <span className="pb-3 text-sm text-muted-foreground">one-time</span>
   </div>
 </div>

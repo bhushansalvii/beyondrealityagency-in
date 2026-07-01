@@ -40,8 +40,12 @@
   --font-display: "Syne", sans-serif;
   --font-body: "Plus Jakarta Sans", sans-serif;
 
-  --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--aurora-blue) 60%, transparent);
-  --shadow-glow-magenta: 0 0 80px -10px color-mix(in oklab, var(--aurora-magenta) 60%, transparent);
+  --shadow-glow:
+    -8px -8px 20px color-mix(in oklab, white 4%, transparent),
+    12px 14px 28px color-mix(in oklab, black 55%, transparent);
+  --shadow-glow-magenta:
+    -8px -8px 20px color-mix(in oklab, var(--aurora-magenta) 12%, transparent),
+    14px 16px 32px color-mix(in oklab, black 60%, transparent);
 
   --gradient-aurora: linear-gradient(135deg, var(--aurora-magenta), var(--aurora-blue) 45%, var(--aurora-teal));
   --gradient-aurora-soft: linear-gradient(135deg,

@@ -55,27 +55,28 @@
 }
 
 :root {
-  --radius: 1.5rem;
+  --radius: 1.75rem;
 
-  --background: oklch(0.14 0.015 285);
+  /* Solid, calm plum/indigo base — no gradient wash */
+  --background: oklch(0.18 0.035 295);
   --foreground: oklch(0.98 0.005 280);
-  --card: oklch(0.19 0.025 285);
+  --card: oklch(0.28 0.055 300);
   --card-foreground: oklch(0.98 0.005 280);
-  --popover: oklch(0.19 0.025 285);
+  --popover: oklch(0.28 0.055 300);
   --popover-foreground: oklch(0.98 0.005 280);
 
   --primary: oklch(0.72 0.22 295);
   --primary-foreground: oklch(0.08 0.02 280);
-  --secondary: oklch(0.22 0.03 285);
+  --secondary: oklch(0.30 0.06 300);
   --secondary-foreground: oklch(0.98 0.005 280);
-  --muted: oklch(0.22 0.025 285);
-  --muted-foreground: oklch(0.75 0.025 280);
+  --muted: oklch(0.28 0.05 300);
+  --muted-foreground: oklch(0.80 0.03 285);
   --accent: oklch(0.85 0.18 200);
   --accent-foreground: oklch(0.08 0.02 280);
   --destructive: oklch(0.65 0.25 25);
   --destructive-foreground: oklch(0.98 0.005 280);
 
-  --border: oklch(1 0 0 / 6%);
+  --border: oklch(1 0 0 / 5%);
   --input: oklch(1 0 0 / 10%);
   --ring: oklch(0.72 0.22 295);
 
@@ -84,12 +85,11 @@
   --aurora-teal: oklch(0.82 0.16 175);
   --aurora-violet: oklch(0.62 0.25 295);
 
-  /* Clay surfaces — muted pastel-leaning tones from brand hues */
-  --clay-surface: oklch(0.22 0.035 300);
-  --clay-surface-strong: oklch(0.26 0.045 305);
-  --clay-highlight: oklch(1 0 0 / 8%);
-  --clay-shadow-dark: oklch(0.05 0.02 285 / 70%);
-  --clay-shadow-light: oklch(1 0 0 / 5%);
+  /* Clay surfaces — muted plum/indigo pulled from brand gradient */
+  --clay-surface: oklch(0.30 0.06 300);
+  --clay-surface-strong: oklch(0.34 0.07 302);
+  --clay-shadow-light: oklch(0.55 0.09 305 / 28%);
+  --clay-shadow-dark: oklch(0.06 0.03 290 / 75%);
 }
 
 .dark { color-scheme: dark; }
@@ -118,39 +118,37 @@ html { scroll-behavior: smooth; }
 /* Clay surfaces — solid, softly-colored, dual-shadow */
 @utility glass {
   background: var(--clay-surface);
-  border: 1px solid color-mix(in oklab, white 4%, transparent);
+  border: 0;
   box-shadow:
     -6px -6px 14px var(--clay-shadow-light),
-    10px 12px 24px var(--clay-shadow-dark);
+    8px 10px 22px var(--clay-shadow-dark);
 }
 
 @utility glass-strong {
   background: var(--clay-surface-strong);
-  border: 1px solid color-mix(in oklab, white 6%, transparent);
+  border: 0;
   box-shadow:
     -8px -8px 18px var(--clay-shadow-light),
-    14px 16px 32px var(--clay-shadow-dark),
-    inset 1px 1px 0 color-mix(in oklab, white 6%, transparent);
+    12px 14px 30px var(--clay-shadow-dark),
+    inset 1px 1px 0 color-mix(in oklab, white 8%, transparent);
 }
 
 @utility clay-inset {
-  background: color-mix(in oklab, var(--clay-surface) 90%, black);
+  background: color-mix(in oklab, var(--clay-surface) 82%, black);
   box-shadow:
-    inset 4px 4px 10px var(--clay-shadow-dark),
-    inset -3px -3px 8px var(--clay-shadow-light);
+    inset 5px 5px 12px var(--clay-shadow-dark),
+    inset -4px -4px 10px var(--clay-shadow-light);
 }
 
 @utility glow-ring {
   box-shadow:
     -10px -10px 24px var(--clay-shadow-light),
-    16px 18px 36px var(--clay-shadow-dark),
-    inset 1px 1px 0 color-mix(in oklab, white 8%, transparent);
+    14px 16px 34px var(--clay-shadow-dark),
+    inset 1px 1px 0 color-mix(in oklab, white 10%, transparent);
 }
 
 @utility aurora-bg {
-  background:
-    radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, var(--aurora-violet) 10%, transparent), transparent 70%),
-    var(--background);
+  background: var(--background);
 }
 
 @keyframes aurora-drift {

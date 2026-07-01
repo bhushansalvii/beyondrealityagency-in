@@ -94,25 +94,25 @@ export function SiteNav() {
         </nav>
 
         {open && (
-          <div className="lg:hidden mt-3 rounded-3xl glass-strong p-3 animate-fade-in">
-            <div className="flex flex-col gap-1.5">
+          <div className="lg:hidden mt-3 rounded-[28px] glass-strong p-3 animate-fade-in">
+            <div className="flex flex-col gap-2">
               <Link
                 to="/"
                 onClick={() => setOpen(false)}
-                className="rounded-2xl px-4 py-3 text-sm font-medium text-foreground/85 hover:text-foreground"
+                className="glass rounded-[24px] px-4 py-3 text-sm font-medium text-foreground/90 transition-transform active:scale-[0.98]"
                 activeProps={{ className: "clay-inset text-foreground" }}
                 activeOptions={{ exact: true }}
               >
                 Home
               </Link>
 
-              <div className="rounded-2xl">
+              <div className="rounded-[24px]">
                 <button
                   type="button"
                   onClick={() => setServicesOpen((v) => !v)}
                   className={cn(
-                    "flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-foreground/85 transition-colors hover:text-foreground",
-                    servicesOpen && "clay-inset text-foreground"
+                    "flex w-full items-center justify-between rounded-[24px] px-4 py-3 text-sm font-medium text-foreground/90 transition-transform active:scale-[0.98]",
+                    servicesOpen ? "clay-inset text-foreground" : "glass"
                   )}
                   aria-expanded={servicesOpen}
                 >
@@ -125,11 +125,11 @@ export function SiteNav() {
                   />
                 </button>
                 {servicesOpen && (
-                  <div className="mt-1.5 ml-3 flex flex-col gap-1 border-l border-white/10 pl-3 pb-1 animate-fade-in">
+                  <div className="mt-2 flex flex-col gap-2 pl-2 pb-1 animate-fade-in">
                     <Link
                       to="/services"
                       onClick={() => setOpen(false)}
-                      className="rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wider text-aurora-teal"
+                      className="glass rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-aurora-teal self-start"
                     >
                       All Services
                     </Link>
@@ -138,7 +138,7 @@ export function SiteNav() {
                         key={l.to}
                         to={l.to}
                         onClick={() => setOpen(false)}
-                        className="rounded-xl px-3 py-2 text-sm text-foreground/75 hover:text-foreground"
+                        className="glass rounded-[24px] px-4 py-3 text-sm text-foreground/85 transition-transform active:scale-[0.98]"
                         activeProps={{ className: "clay-inset text-foreground" }}
                       >
                         {l.label}
@@ -151,7 +151,7 @@ export function SiteNav() {
               <Link
                 to="/pricing"
                 onClick={() => setOpen(false)}
-                className="rounded-2xl px-4 py-3 text-sm font-medium text-foreground/85 hover:text-foreground"
+                className="glass rounded-[24px] px-4 py-3 text-sm font-medium text-foreground/90 transition-transform active:scale-[0.98]"
                 activeProps={{ className: "clay-inset text-foreground" }}
               >
                 Pricing
@@ -159,7 +159,7 @@ export function SiteNav() {
               <Link
                 to="/contact"
                 onClick={() => setOpen(false)}
-                className="rounded-2xl px-4 py-3 text-sm font-medium text-foreground/85 hover:text-foreground"
+                className="glass rounded-[24px] px-4 py-3 text-sm font-medium text-foreground/90 transition-transform active:scale-[0.98]"
                 activeProps={{ className: "clay-inset text-foreground" }}
               >
                 Contact
@@ -168,7 +168,7 @@ export function SiteNav() {
               <Link
                 to="/contact"
                 onClick={() => setOpen(false)}
-                className="mt-2 inline-flex items-center justify-center rounded-2xl bg-[image:var(--gradient-aurora)] px-5 py-3 text-sm font-semibold text-white shadow-glow-magenta active:scale-95 transition-transform"
+                className="mt-1 inline-flex items-center justify-center rounded-[24px] bg-[image:var(--gradient-aurora)] px-5 py-3 text-sm font-semibold text-white shadow-glow-magenta active:scale-95 transition-transform"
               >
                 Get a Quote
               </Link>

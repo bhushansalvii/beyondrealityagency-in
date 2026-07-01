@@ -115,30 +115,41 @@ html { scroll-behavior: smooth; }
   color: transparent;
 }
 
+/* Clay surfaces — solid, softly-colored, dual-shadow */
 @utility glass {
-  background: color-mix(in oklab, white 4%, transparent);
-  backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid color-mix(in oklab, white 10%, transparent);
+  background: var(--clay-surface);
+  border: 1px solid color-mix(in oklab, white 4%, transparent);
+  box-shadow:
+    -6px -6px 14px var(--clay-shadow-light),
+    10px 12px 24px var(--clay-shadow-dark);
 }
 
 @utility glass-strong {
-  background: color-mix(in oklab, white 6%, transparent);
-  backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid color-mix(in oklab, white 14%, transparent);
+  background: var(--clay-surface-strong);
+  border: 1px solid color-mix(in oklab, white 6%, transparent);
+  box-shadow:
+    -8px -8px 18px var(--clay-shadow-light),
+    14px 16px 32px var(--clay-shadow-dark),
+    inset 1px 1px 0 color-mix(in oklab, white 6%, transparent);
+}
+
+@utility clay-inset {
+  background: color-mix(in oklab, var(--clay-surface) 90%, black);
+  box-shadow:
+    inset 4px 4px 10px var(--clay-shadow-dark),
+    inset -3px -3px 8px var(--clay-shadow-light);
 }
 
 @utility glow-ring {
   box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--aurora-blue) 40%, transparent),
-    0 20px 60px -20px color-mix(in oklab, var(--aurora-magenta) 50%, transparent),
-    0 0 80px -20px color-mix(in oklab, var(--aurora-teal) 40%, transparent);
+    -10px -10px 24px var(--clay-shadow-light),
+    16px 18px 36px var(--clay-shadow-dark),
+    inset 1px 1px 0 color-mix(in oklab, white 8%, transparent);
 }
 
 @utility aurora-bg {
   background:
-    radial-gradient(60% 50% at 20% 10%, color-mix(in oklab, var(--aurora-magenta) 35%, transparent), transparent 70%),
-    radial-gradient(50% 50% at 80% 20%, color-mix(in oklab, var(--aurora-blue) 35%, transparent), transparent 70%),
-    radial-gradient(50% 60% at 50% 100%, color-mix(in oklab, var(--aurora-teal) 30%, transparent), transparent 70%),
+    radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, var(--aurora-violet) 10%, transparent), transparent 70%),
     var(--background);
 }
 

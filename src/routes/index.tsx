@@ -8,11 +8,18 @@ const HeroScene = lazy(() => import("@/components/hero-scene").then(m => ({ defa
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Beyond Reality — AI-POWERED DIGITAL AGENCY" },
-      { name: "description", content: "Beyond Reality is a futuristic digital studio building websites, AI voice agents, automation, and AI-powered ad creatives for local businesses across India and clients worldwide." },
-      { property: "og:title", content: "Beyond Reality — AI-POWERED DIGITAL AGENCY" },
-      { property: "og:description", content: "We build Content that go beyond reality." },
+      { title: "Beyond Reality — AI-Powered Digital Agency" },
+      { name: "description", content: "Beyond Reality is a futuristic digital studio building websites, AI voice agents, automation and AI-powered ad creatives for businesses across India and worldwide." },
+      { name: "keywords", content: "AI digital agency, web development India, AI voice agents, AI chatbots, AI automation, UGC ads, logo design" },
+      { property: "og:title", content: "Beyond Reality — AI-Powered Digital Agency" },
+      { property: "og:description", content: "We build businesses beyond reality — websites, AI agents, automation and ad creatives." },
+      { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/" },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0c5e4534-ba1a-4aef-8367-4bdc9669f155/id-preview-2bb9c8e8--46d24de2-af67-4eb6-b2e6-c86f175a835a.lovable.app-1781362599004.png" },
+      { name: "twitter:title", content: "Beyond Reality — AI-Powered Digital Agency" },
+      { name: "twitter:description", content: "We build businesses beyond reality." },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0c5e4534-ba1a-4aef-8367-4bdc9669f155/id-preview-2bb9c8e8--46d24de2-af67-4eb6-b2e6-c86f175a835a.lovable.app-1781362599004.png" },
     ],
+    links: [{ rel: "canonical", href: "https://beyondrealityagency-in.lovable.app/" }],
   }),
   component: Home,
 });

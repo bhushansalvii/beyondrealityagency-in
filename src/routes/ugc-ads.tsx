@@ -8,7 +8,9 @@ export const Route = createFileRoute("/ugc-ads")({
       { name: "description", content: "Scroll-stopping product, testimonial and social media ad creatives made with AI." },
       { property: "og:title", content: "AI UGC Ads — Beyond Reality" },
       { property: "og:description", content: "Scroll-stopping ad creatives, made with AI." },
+      { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/ugc-ads" },
     ],
+    links: [{ rel: "canonical", href: "https://beyondrealityagency-in.lovable.app/ugc-ads" }],
   }),
   component: () => (
     <ServiceHero

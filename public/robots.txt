@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beyondrealityagency-in.lovable.app/sitemap.xml

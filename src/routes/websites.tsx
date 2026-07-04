@@ -8,7 +8,9 @@ export const Route = createFileRoute("/websites")({
       { name: "description", content: "Fast, modern websites built to convert — business sites, landing pages and booking systems." },
       { property: "og:title", content: "Websites — Beyond Reality" },
       { property: "og:description", content: "Fast, modern websites built to convert." },
+      { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/websites" },
     ],
+    links: [{ rel: "canonical", href: "https://beyondrealityagency-in.lovable.app/websites" }],
   }),
   component: () => (
     <ServiceHero

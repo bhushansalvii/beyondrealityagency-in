@@ -8,7 +8,9 @@ export const Route = createFileRoute("/automation")({
       { name: "description", content: "Save hours every week with CRM, email, lead follow-up and appointment automation." },
       { property: "og:title", content: "AI Automation — Beyond Reality" },
       { property: "og:description", content: "Save hours every week with automated workflows." },
+      { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/automation" },
     ],
+    links: [{ rel: "canonical", href: "https://beyondrealityagency-in.lovable.app/automation" }],
   }),
   component: () => (
     <ServiceHero

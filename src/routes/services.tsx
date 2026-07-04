@@ -18,7 +18,9 @@ export const Route = createFileRoute("/services")({
       { name: "description", content: "Websites, AI voice agents, UGC ads, chatbots, automation, video production and logo design — all under one roof." },
       { property: "og:title", content: "Services — Beyond Reality" },
       { property: "og:description", content: "Everything we build for modern businesses." },
+      { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/services" },
     ],
+    links: [{ rel: "canonical", href: "https://beyondrealityagency-in.lovable.app/services" }],
   }),
   component: ServicesPage,
 });

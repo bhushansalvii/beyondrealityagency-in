@@ -8,7 +8,9 @@ export const Route = createFileRoute("/voice-agents")({
       { name: "description", content: "AI receptionists that answer calls, qualify leads and book appointments 24/7." },
       { property: "og:title", content: "AI Voice Agents — Beyond Reality" },
       { property: "og:description", content: "AI that answers calls and books clients for you." },
+      { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/voice-agents" },
     ],
+    links: [{ rel: "canonical", href: "https://beyondrealityagency-in.lovable.app/voice-agents" }],
   }),
   component: () => (
     <ServiceHero

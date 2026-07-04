@@ -8,7 +8,9 @@ export const Route = createFileRoute("/video-production")({
       { name: "description", content: "Faceless YouTube videos, explainers, product demos, reels and shorts produced with AI." },
       { property: "og:title", content: "AI Video Production — Beyond Reality" },
       { property: "og:description", content: "High-quality video content, produced with AI." },
+      { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/video-production" },
     ],
+    links: [{ rel: "canonical", href: "https://beyondrealityagency-in.lovable.app/video-production" }],
   }),
   component: () => (
     <ServiceHero

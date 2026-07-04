@@ -10,7 +10,9 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Tell us about your project. We'll get back within 24 hours via WhatsApp or email." },
       { property: "og:title", content: "Contact — Beyond Reality" },
       { property: "og:description", content: "Let's build something beyond reality." },
+      { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/contact" },
     ],
+    links: [{ rel: "canonical", href: "https://beyondrealityagency-in.lovable.app/contact" }],
   }),
   component: ContactPage,
 });

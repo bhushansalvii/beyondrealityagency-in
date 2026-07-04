@@ -9,7 +9,9 @@ export const Route = createFileRoute("/pricing")({
       { name: "description", content: "One simple plan: ₹7499 for a complete custom website. 8-day delivery, mobile responsive, SEO ready." },
       { property: "og:title", content: "Pricing — Beyond Reality" },
       { property: "og:description", content: "Simple, transparent pricing for world-class web development." },
+      { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/pricing" },
     ],
+    links: [{ rel: "canonical", href: "https://beyondrealityagency-in.lovable.app/pricing" }],
   }),
   component: PricingPage,
 });

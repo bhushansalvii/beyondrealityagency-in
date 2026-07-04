@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "";
+const BASE_URL = "https://beyondrealityagency-in.lovable.app";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
@@ -10,6 +10,13 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries = [
           { path: "/", priority: "1.0" },
           { path: "/services", priority: "0.9" },
+          { path: "/websites", priority: "0.8" },
+          { path: "/voice-agents", priority: "0.8" },
+          { path: "/ugc-ads", priority: "0.8" },
+          { path: "/chatbots", priority: "0.8" },
+          { path: "/automation", priority: "0.8" },
+          { path: "/video-production", priority: "0.8" },
+          { path: "/logo-design", priority: "0.8" },
           { path: "/pricing", priority: "0.9" },
           { path: "/contact", priority: "0.8" },
         ];

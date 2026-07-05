@@ -16,6 +16,7 @@ const servicesSubLinks = [
 
 const desktopLinks = [
   { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   ...servicesSubLinks,
   { to: "/pricing", label: "Pricing" },

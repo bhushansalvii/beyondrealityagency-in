@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { ArrowRight, Sparkles, Zap, Smartphone, Globe, LifeBuoy, Code2, ShoppingBag, Star, Phone, Megaphone, MessageSquare, Workflow, Video, PenTool, ExternalLink } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, Smartphone, Globe, LifeBuoy, Code2, ShoppingBag, Star, Phone, Megaphone, MessageSquare, Workflow, Video, PenTool, ExternalLink, Instagram } from "lucide-react";
 import { TiltCard } from "@/components/tilt-card";
 
 const HeroScene = lazy(() => import("@/components/hero-scene").then(m => ({ default: m.HeroScene })));

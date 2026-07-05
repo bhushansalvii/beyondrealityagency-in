@@ -29,7 +29,6 @@ function Home() {
     <>
       <Hero />
       <WhatWeDo />
-      <WhoWeAre />
       <ServicesSnapshot />
       <Testimonials />
       <WhyChoose />

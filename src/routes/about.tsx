@@ -14,14 +14,16 @@ const founders: Founder[] = [
   {
     name: "Bhushan",
     role: "Founder & CEO",
-    bio: "Bhushan founded Beyond Reality Agency to help businesses harness AI-powered digital solutions — from websites and voice agents to automation and content. He leads the agency's vision, client strategy, and technical delivery, drawing on hands-on experience building and shipping AI-driven products for businesses across India and internationally. Bhushan is also currently pursuing a BSc in Computer Science, bringing a strong technical foundation to every project the agency delivers.",
+    bio: "Bhushan founded Beyond Reality Agency to help businesses harness AI-powered digital solutions — from websites and voice agents to automation and content. He leads the agency's vision, client strategy, and technical delivery, drawing on hands-on experience building and shipping AI-driven products for businesses across India and internationally. We Are bringing a strong technical foundation to every project the agency delivers.",
     instagram: "https://instagram.com/bhushxns",
     whatsapp: "https://wa.me/918805878197",
     initials: "BS",
   },
   {
     name: "Atharv",
-    role: "Co-founder",
+    role: "Co-founder & Marketing Manager",
+    instagram: "https://instagram.com/atharv_sable_4535",
+    whatsapp: "https://wa.me/918983733822",
     bio: "Atharv co-founded Beyond Reality Agency and shapes its brand and client relationships. With a marketing background rooted in the hospitality industry, he brings a sharp eye for positioning, outreach, and growth strategy to every campaign the agency runs.",
     initials: "AS",
   },

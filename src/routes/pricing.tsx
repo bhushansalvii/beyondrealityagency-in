@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Check, Sparkles } from "lucide-react";
 import { useState } from "react";
 
@@ -45,7 +45,61 @@ const faqs = [
   },
 ];
 
+declare global {
+  interface Window {
+    Razorpay: any;
+  }
+}
+
 function PricingPage() {
+  const [loading, setLoading] = useState(false);
+
+  const handlePayment = async () => {
+    setLoading(true);
+    try {
+      const orderRes = await fetch("/api/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: 769900 }),
+      });
+      const order = await orderRes.json();
+
+      const options = {
+        key: "rzp_live_T9iVgOedAejwwT",
+        amount: order.amount,
+        currency: "INR",
+        name: "Beyond Reality Agency",
+        description: "Beyond Reality Web Package",
+        order_id: order.id,
+        handler: async function (response: any) {
+          const verifyRes = await fetch("/api/verify-payment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              order_id: response.razorpay_order_id,
+              payment_id: response.razorpay_payment_id,
+              signature: response.razorpay_signature,
+            }),
+          });
+          const result = await verifyRes.json();
+          if (result.verified) {
+            alert("Payment successful! We'll be in touch shortly.");
+          } else {
+            alert("Payment verification failed. Please contact support.");
+          }
+        },
+        theme: { color: "#a855f7" },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.open();
+    } catch (err) {
+      alert("Something went wrong. Please try again or contact us on WhatsApp.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <section className="relative py-16">
@@ -74,14 +128,14 @@ function PricingPage() {
                   <Sparkles className="h-3 w-3" /> Beyond Reality Web Package
                 </div>
                 <div className="mt-6">
-  <div className="font-display text-3xl font-bold text-aurora opacity-70 line-through sm:text-4xl">
-    ₹50,000
-  </div>
-  <div className="flex items-end gap-3">
-    <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹7699</span>
-    <span className="pb-3 text-sm text-muted-foreground">one-time</span>
-  </div>
-</div>
+                  <div className="font-display text-3xl font-bold text-aurora opacity-70 line-through sm:text-4xl">
+                    ₹50,000
+                  </div>
+                  <div className="flex items-end gap-3">
+                    <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹7699</span>
+                    <span className="pb-3 text-sm text-muted-foreground">one-time</span>
+                  </div>
+                </div>
 
                 <p className="mt-3 text-sm text-muted-foreground">A complete, custom website — designed, built, and launched in 8 days.</p>
 
@@ -96,16 +150,16 @@ function PricingPage() {
                   ))}
                 </ul>
 
-                <Link
-                  to="/contact"
-                  className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-4 text-base font-semibold text-white shadow-glow-magenta transition hover:scale-[1.02]"
+                <button
+                  onClick={handlePayment}
+                  disabled={loading}
+                  className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-4 text-base font-semibold text-white shadow-glow-magenta transition hover:scale-[1.02] disabled:opacity-60"
                 >
-                  Get Started
-                </Link>
+                  {loading ? "Processing..." : "Get Started"}
+                </button>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 

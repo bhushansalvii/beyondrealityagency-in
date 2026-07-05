@@ -107,6 +107,15 @@ export function SiteNav() {
                 Home
               </Link>
 
+              <Link
+                to="/about"
+                onClick={() => setOpen(false)}
+                className="glass rounded-[24px] px-4 py-3 text-sm font-medium text-foreground/90 transition-transform active:scale-[0.98]"
+                activeProps={{ className: "clay-inset text-foreground" }}
+              >
+                About
+              </Link>
+
               <div className="rounded-[24px]">
                 <button
                   type="button"

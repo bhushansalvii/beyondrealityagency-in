@@ -16,6 +16,7 @@ const servicesSubLinks = [
 
 const desktopLinks = [
   { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   ...servicesSubLinks,
   { to: "/pricing", label: "Pricing" },
@@ -104,6 +105,15 @@ export function SiteNav() {
                 activeOptions={{ exact: true }}
               >
                 Home
+              </Link>
+
+              <Link
+                to="/about"
+                onClick={() => setOpen(false)}
+                className="glass rounded-[24px] px-4 py-3 text-sm font-medium text-foreground/90 transition-transform active:scale-[0.98]"
+                activeProps={{ className: "clay-inset text-foreground" }}
+              >
+                About
               </Link>
 
               <div className="rounded-[24px]">

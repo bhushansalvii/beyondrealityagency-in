@@ -78,19 +78,65 @@ function Hero() {
   );
 }
 
+const founders = [
+  {
+    name: "Bhushan",
+    role: "Founder & CEO",
+    bio: "Bhushan founded Beyond Reality Agency to help businesses harness AI-powered digital solutions — from websites and voice agents to automation and content. He leads the agency's vision, client strategy, and technical delivery, drawing on hands-on experience building and shipping AI-driven products for businesses across India and internationally. Bhushan is also currently pursuing a BSc in Computer Science, bringing a strong technical foundation to every project the agency delivers.",
+    instagram: "https://instagram.com/bhushxns",
+    initials: "BS",
+  },
+  {
+    name: "Atharv",
+    role: "Co-founder & Marketing Head",
+    bio: "Atharv co-founded Beyond Reality Agency and leads its marketing and brand strategy, driving how the agency connects with clients and grows its presence. Before Beyond Reality, he worked as a marketing expert with a well-renowned restaurant, sharpening his skills in brand positioning, customer engagement, and growth-driven campaigns. He now brings that same expertise to shaping outreach and client relationships across the agency's services.",
+    instagram: "https://instagram.com/atharv_sable_4535",
+    initials: "AS",
+  },
+] as const;
+
 function WhoWeAre() {
   return (
     <section className="relative py-24">
-      <div className="mx-auto max-w-4xl px-4 text-center">
-        <span className="text-xs uppercase tracking-[0.3em] text-aurora-teal">Who we are</span>
-        <h2 className="mt-4 font-display text-4xl font-bold sm:text-5xl">
-          A creative tech studio on a mission to{" "}
-          <span className="text-aurora">grow your business online.</span>
-        </h2>
-        <p className="mt-6 text-lg text-muted-foreground">
-          We blend design, AI, and engineering to deliver web experiences that feel a generation ahead —
-          built fast, optimized for conversions, and made to scale with you.
-        </p>
+      <div className="mx-auto max-w-7xl px-4">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="text-xs uppercase tracking-[0.3em] text-aurora-teal">Who we are</span>
+          <h2 className="mt-4 font-display text-4xl font-bold sm:text-5xl">
+            A creative tech studio on a mission to{" "}
+            <span className="text-aurora">grow your business online.</span>
+          </h2>
+          <p className="mt-6 text-lg text-muted-foreground">
+            We blend design, AI, and engineering to deliver web experiences that feel a generation ahead —
+            built fast, optimized for conversions, and made to scale with you.
+          </p>
+        </div>
+
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
+          {founders.map((founder) => (
+            <div
+              key={founder.name}
+              className="group flex flex-col items-center rounded-[2rem] glass p-8 text-center transition duration-300 hover:glass-strong hover:-translate-y-1 sm:p-10"
+            >
+              <div className="grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-full bg-[image:var(--gradient-aurora-soft)] text-white shadow-glow">
+                <span className="font-display text-2xl font-bold">{founder.initials}</span>
+              </div>
+              <h3 className="mt-6 font-display text-2xl font-bold">{founder.name}</h3>
+              <p className="mt-1 text-sm font-semibold text-aurora-teal">{founder.role}</p>
+              <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-muted-foreground">{founder.bio}</p>
+              <a
+                href={founder.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora-soft)] px-5 py-2.5 text-sm font-semibold text-white transition hover:scale-105"
+                aria-label={`${founder.name} on Instagram`}
+              >
+                <Instagram className="h-4 w-4" />
+                <span className="hidden sm:inline">Follow on Instagram</span>
+                <span className="sm:hidden">Instagram</span>
+              </a>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

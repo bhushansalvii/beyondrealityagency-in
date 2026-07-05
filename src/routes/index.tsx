@@ -122,7 +122,7 @@ function WhoWeAre() {
               </div>
               <h3 className="mt-6 font-display text-2xl font-bold">{founder.name}</h3>
               <p className="mt-1 text-sm font-semibold text-aurora-teal">{founder.role}</p>
-              <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-muted-foreground">{founder.bio}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{founder.bio}</p>
               <a
                 href={founder.instagram}
                 target="_blank"

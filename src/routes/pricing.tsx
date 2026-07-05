@@ -17,10 +17,13 @@ export const Route = createFileRoute("/pricing")({
 });
 
 const includes = [
-  "Custom designed website",
-  "Up to 10 pages",
-  "Fully mobile responsive",
-  "Speed optimization",
+  "Custom Designed website",
+  "1 Year Domain Free",
+  "1 Hosting Free",
+  "Call Button Integration",
+  "Social Media Integration",
+  "Fully Responsive (Tab,Laptop or Desktop)",
+  "Full SEO Friendly",
   "WhatsApp integration",
   "Contact form & email setup",
   "8-day delivery",
@@ -33,11 +36,11 @@ const faqs = [
   },
   {
     q: "Is hosting included in the price?",
-    a: "Hosting is not included in the ₹7499 package,Yes It Is Included But For Limited Period.",
+    a: "Yes Hosting is included in the ₹7699 package,Yes It Is Included But For Limited Period.",
   },
   {
     q: "What happens after delivery?",
-    a: "You get 30 days of free post-delivery support for bug fixes. After that, ongoing maintenance plans are available — speed, security updates, content changes.",
+    a: "You get 1 Years of free post-delivery support for bug fixes. After that, ongoing maintenance plans are available — speed, security updates, content changes.",
   },
   {
     q: "What if I'm not satisfied with the preview?",

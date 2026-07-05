@@ -1,7 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, MessageCircle } from "lucide-react";
 
-const founders = [
+interface Founder {
+  name: string;
+  role: string;
+  bio: string;
+  instagram?: string;
+  whatsapp?: string;
+  initials: string;
+}
+
+const founders: Founder[] = [
   {
     name: "Bhushan",
     role: "Founder & CEO",
@@ -16,7 +25,7 @@ const founders = [
     bio: "Atharv co-founded Beyond Reality Agency and shapes its brand and client relationships. With a marketing background rooted in the hospitality industry, he brings a sharp eye for positioning, outreach, and growth strategy to every campaign the agency runs.",
     initials: "AS",
   },
-] as const;
+];
 
 export const Route = createFileRoute("/about")({
   head: () => ({

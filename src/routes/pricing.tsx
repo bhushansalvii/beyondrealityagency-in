@@ -6,7 +6,7 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing — Beyond Reality" },
-      { name: "description", content: "One simple plan: ₹7499 for a complete custom website. 8-day delivery, mobile responsive, SEO ready." },
+      { name: "description", content: "One simple plan: ₹7699 for a complete custom website. 8-day delivery, mobile responsive, SEO ready." },
       { property: "og:title", content: "Pricing — Beyond Reality" },
       { property: "og:description", content: "Simple, transparent pricing for world-class web development." },
       { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/pricing" },
@@ -78,7 +78,7 @@ function PricingPage() {
     ₹50,000
   </div>
   <div className="flex items-end gap-3">
-    <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹7499</span>
+    <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹7699</span>
     <span className="pb-3 text-sm text-muted-foreground">one-time</span>
   </div>
 </div>

@@ -24,7 +24,7 @@ export function SiteFooter() {
               businesses across India and clients across the globe.
             </p>
             <div className="mt-6 flex items-center gap-3">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full glass hover:bg-white/10 transition">
+              <a href="https://www.instagram.com/officialbeyondreality?igsh=eWk0cWljbGV5NTht" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full glass hover:bg-white/10 transition">
                 <Instagram className="h-4 w-4" />
               </a>
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid h-10 w-10 place-items-center rounded-full glass hover:bg-white/10 transition">

@@ -63,7 +63,7 @@ function PricingPage() {
       const orderRes = await fetch("/api/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: 999900 }),
+        body: JSON.stringify({ amount: 9999 }),
       });
       const order = await orderRes.json();
 

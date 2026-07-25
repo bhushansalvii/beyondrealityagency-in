@@ -6,7 +6,7 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing — Beyond Reality" },
-      { name: "description", content: "One simple plan: ₹7699 for a complete custom website. 8-day delivery, mobile responsive, SEO ready." },
+      { name: "description", content: "One simple plan: ₹9999 for a complete custom website. 8-day delivery, mobile responsive, SEO ready." },
       { property: "og:title", content: "Pricing — Beyond Reality" },
       { property: "og:description", content: "Simple, transparent pricing for world-class web development." },
       { property: "og:url", content: "https://beyondrealityagency-in.lovable.app/pricing" },
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "Is hosting included in the price?",
-    a: "Yes Hosting is included in the ₹7699 package,Yes It Is Included But For Limited Period.",
+    a: "Yes Hosting is included in the ₹9999 package,Yes It Is Included But For Limited Period.",
   },
   {
     q: "What happens after delivery?",
@@ -63,7 +63,7 @@ function PricingPage() {
       const orderRes = await fetch("/api/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: 769900 }),
+        body: JSON.stringify({ amount: 999900 }),
       });
       const order = await orderRes.json();
 

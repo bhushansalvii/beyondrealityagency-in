@@ -14,7 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      orders: {
+        Row: {
+          amount: number
+          created_at: string
+          customer_name: string
+          email: string
+          id: string
+          phone: string
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          service: string
+          status: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          customer_name: string
+          email: string
+          id?: string
+          phone: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          service?: string
+          status?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          customer_name?: string
+          email?: string
+          id?: string
+          phone?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          service?: string
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

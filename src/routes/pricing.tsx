@@ -54,54 +54,102 @@ declare global {
   }
 }
 
+function loadRazorpay(): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (typeof window === "undefined") return resolve(false);
+    if (window.Razorpay) return resolve(true);
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.body.appendChild(s);
+  });
+}
+
 function PricingPage() {
   const [loading, setLoading] = useState(false);
+  const [showForm, setShowForm] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({ customer_name: "", email: "", phone: "" });
 
-  const handlePayment = async () => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+
+    if (form.customer_name.trim().length < 2) return setError("Please enter your full name.");
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) return setError("Please enter a valid email address.");
+    if (form.phone.trim().length < 6) return setError("Please enter a valid phone number.");
+
     setLoading(true);
     try {
+      const ok = await loadRazorpay();
+      if (!ok) throw new Error("Could not load the payment window.");
+
       const orderRes = await fetch("/api/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: 9999 }),
+        body: JSON.stringify({
+          customer_name: form.customer_name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+        }),
       });
       const order = await orderRes.json();
+      if (!orderRes.ok) throw new Error(order.error || "Could not start the payment.");
 
-      const options = {
-        key: "rzp_live_T9iVgOedAejwwT",
+      const rzp = new window.Razorpay({
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID || order.key_id,
         amount: order.amount,
         currency: "INR",
         name: "Beyond Reality Agency",
         description: "Beyond Reality Web Package",
-        order_id: order.id,
-        handler: async function (response: any) {
-          const verifyRes = await fetch("/api/verify-payment", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              order_id: response.razorpay_order_id,
-              payment_id: response.razorpay_payment_id,
-              signature: response.razorpay_signature,
-            }),
-          });
-          const result = await verifyRes.json();
-          if (result.verified) {
-            alert("Payment successful! We'll be in touch shortly.");
-          } else {
-            alert("Payment verification failed. Please contact support.");
+        order_id: order.order_id,
+        prefill: { name: form.customer_name, email: form.email, contact: form.phone },
+        theme: { color: "#a855f7" },
+        modal: {
+          ondismiss: () => {
+            setLoading(false);
+            setError("Payment cancelled. You can try again.");
+          },
+        },
+        handler: async (response: any) => {
+          try {
+            const verifyRes = await fetch("/api/verify-payment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                id: order.id,
+              }),
+            });
+            const result = await verifyRes.json();
+            if (result.verified) {
+              setConfirmed(true);
+              setError("");
+            } else {
+              setError("Payment verification failed. Please contact us on WhatsApp.");
+            }
+          } catch {
+            setError("Payment verification failed. Please contact us on WhatsApp.");
+          } finally {
+            setLoading(false);
           }
         },
-        theme: { color: "#a855f7" },
-      };
-
-      const rzp = new window.Razorpay(options);
+      });
+      rzp.on("payment.failed", () => {
+        setLoading(false);
+        setError("Payment failed. Please try again.");
+      });
       rzp.open();
     } catch (err) {
-      alert("Something went wrong. Please try again or contact us on WhatsApp.");
-    } finally {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
       setLoading(false);
     }
   };
+
 
   return (
     <>
@@ -153,13 +201,56 @@ function PricingPage() {
                   ))}
                 </ul>
 
-                <button
-                  onClick={handlePayment}
-                  disabled={loading}
-                  className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-4 text-base font-semibold text-white shadow-glow-magenta transition hover:scale-[1.02] disabled:opacity-60"
-                >
-                  {loading ? "Processing..." : "Get Started"}
-                </button>
+                {confirmed ? (
+                  <div className="mt-10 rounded-[24px] glass p-6 text-center">
+                    <p className="font-display text-2xl font-bold text-aurora">Payment confirmed</p>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Thank you! We'll be in touch shortly on WhatsApp and email.
+                    </p>
+                  </div>
+                ) : !showForm ? (
+                  <button
+                    onClick={() => setShowForm(true)}
+                    className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-4 text-base font-semibold text-white shadow-glow-magenta transition hover:scale-[1.02]"
+                  >
+                    Get Started
+                  </button>
+                ) : (
+                  <form onSubmit={handleSubmit} className="mt-10 space-y-4" noValidate>
+                    <input
+                      value={form.customer_name}
+                      onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
+                      placeholder="Full name"
+                      maxLength={100}
+                      className="w-full rounded-2xl glass px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-aurora-blue"
+                    />
+                    <input
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      type="email"
+                      placeholder="Email"
+                      maxLength={255}
+                      className="w-full rounded-2xl glass px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-aurora-blue"
+                    />
+                    <input
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      type="tel"
+                      placeholder="Phone / WhatsApp number"
+                      maxLength={20}
+                      className="w-full rounded-2xl glass px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-aurora-blue"
+                    />
+                    {error && <p className="text-sm text-destructive">{error}</p>}
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-4 text-base font-semibold text-white shadow-glow-magenta transition hover:scale-[1.02] disabled:opacity-60"
+                    >
+                      {loading ? "Processing..." : "Pay ₹9,999 securely"}
+                    </button>
+                  </form>
+                )}
+
               </div>
             </div>
           </div>

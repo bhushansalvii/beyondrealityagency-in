@@ -201,13 +201,56 @@ function PricingPage() {
                   ))}
                 </ul>
 
-                <button
-                  onClick={handlePayment}
-                  disabled={loading}
-                  className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-4 text-base font-semibold text-white shadow-glow-magenta transition hover:scale-[1.02] disabled:opacity-60"
-                >
-                  {loading ? "Processing..." : "Get Started"}
-                </button>
+                {confirmed ? (
+                  <div className="mt-10 rounded-[24px] glass p-6 text-center">
+                    <p className="font-display text-2xl font-bold text-aurora">Payment confirmed</p>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Thank you! We'll be in touch shortly on WhatsApp and email.
+                    </p>
+                  </div>
+                ) : !showForm ? (
+                  <button
+                    onClick={() => setShowForm(true)}
+                    className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-4 text-base font-semibold text-white shadow-glow-magenta transition hover:scale-[1.02]"
+                  >
+                    Get Started
+                  </button>
+                ) : (
+                  <form onSubmit={handleSubmit} className="mt-10 space-y-4" noValidate>
+                    <input
+                      value={form.customer_name}
+                      onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
+                      placeholder="Full name"
+                      maxLength={100}
+                      className="w-full rounded-2xl glass px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-aurora-blue"
+                    />
+                    <input
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      type="email"
+                      placeholder="Email"
+                      maxLength={255}
+                      className="w-full rounded-2xl glass px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-aurora-blue"
+                    />
+                    <input
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      type="tel"
+                      placeholder="Phone / WhatsApp number"
+                      maxLength={20}
+                      className="w-full rounded-2xl glass px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-aurora-blue"
+                    />
+                    {error && <p className="text-sm text-destructive">{error}</p>}
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-4 text-base font-semibold text-white shadow-glow-magenta transition hover:scale-[1.02] disabled:opacity-60"
+                    >
+                      {loading ? "Processing..." : "Pay ₹9,999 securely"}
+                    </button>
+                  </form>
+                )}
+
               </div>
             </div>
           </div>

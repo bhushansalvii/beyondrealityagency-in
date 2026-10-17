@@ -74,38 +74,77 @@ export type Database = {
         Row: {
           amount: number
           created_at: string
+          currency: string
           customer_name: string
           email: string
           id: string
+          idempotency_key: string | null
           phone: string
           razorpay_order_id: string | null
           razorpay_payment_id: string | null
           service: string
           status: string
+          status_token: string | null
+          updated_at: string
+          verified_at: string | null
         }
         Insert: {
           amount?: number
           created_at?: string
+          currency?: string
           customer_name: string
           email: string
           id?: string
+          idempotency_key?: string | null
           phone: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
           service?: string
           status?: string
+          status_token?: string | null
+          updated_at?: string
+          verified_at?: string | null
         }
         Update: {
           amount?: number
           created_at?: string
+          currency?: string
           customer_name?: string
           email?: string
           id?: string
+          idempotency_key?: string | null
           phone?: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
           service?: string
           status?: string
+          status_token?: string | null
+          updated_at?: string
+          verified_at?: string | null
+        }
+        Relationships: []
+      }
+      razorpay_webhook_events: {
+        Row: {
+          created_at: string
+          event_id: string
+          event_type: string
+          processed_at: string | null
+          razorpay_order_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          event_id: string
+          event_type: string
+          processed_at?: string | null
+          razorpay_order_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          event_type?: string
+          processed_at?: string | null
+          razorpay_order_id?: string | null
         }
         Relationships: []
       }

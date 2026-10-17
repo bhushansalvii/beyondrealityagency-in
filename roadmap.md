@@ -1,0 +1,4 @@
+- [ ] Diagnose the current order-creation failure and align the checkout amount.
+- [ ] Harden order creation and backend payment verification.
+- [ ] Add signed, idempotent webhook updates and a refresh-safe payment-status page.
+- [ ] Run relevant checks and report remaining Razorpay configuration needed for live use.

@@ -8,6 +8,13 @@
       "when": 1792231925954,
       "tag": "0000_secure_razorpay_payment_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792406702536,
+      "tag": "0001_restrict_razorpay_order_access",
+      "breakpoints": true
     }
   ]
 }

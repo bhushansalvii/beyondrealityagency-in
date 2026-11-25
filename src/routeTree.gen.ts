@@ -23,6 +23,8 @@ import { Route as AutomationRouteImport } from './routes/automation'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiVerifyPaymentRouteImport } from './routes/api/verify-payment'
+import { Route as ApiPaymentStatusRouteImport } from './routes/api/payment-status'
+import { Route as ApiRazorpayWebhookRouteImport } from './routes/api/razorpay-webhook'
 import { Route as ApiCreateOrderRouteImport } from './routes/api/create-order'
 
 const WebsitesRoute = WebsitesRouteImport.update({
@@ -95,6 +97,16 @@ const ApiVerifyPaymentRoute = ApiVerifyPaymentRouteImport.update({
   path: '/api/verify-payment',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPaymentStatusRoute = ApiPaymentStatusRouteImport.update({
+  id: '/api/payment-status',
+  path: '/api/payment-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRazorpayWebhookRoute = ApiRazorpayWebhookRouteImport.update({
+  id: '/api/razorpay-webhook',
+  path: '/api/razorpay-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCreateOrderRoute = ApiCreateOrderRouteImport.update({
   id: '/api/create-order',
   path: '/api/create-order',
@@ -116,6 +128,8 @@ export interface FileRoutesByFullPath {
   '/voice-agents': typeof VoiceAgentsRoute
   '/websites': typeof WebsitesRoute
   '/api/create-order': typeof ApiCreateOrderRoute
+  '/api/razorpay-webhook': typeof ApiRazorpayWebhookRoute
+  '/api/payment-status': typeof ApiPaymentStatusRoute
   '/api/verify-payment': typeof ApiVerifyPaymentRoute
 }
 export interface FileRoutesByTo {
@@ -133,6 +147,8 @@ export interface FileRoutesByTo {
   '/voice-agents': typeof VoiceAgentsRoute
   '/websites': typeof WebsitesRoute
   '/api/create-order': typeof ApiCreateOrderRoute
+  '/api/razorpay-webhook': typeof ApiRazorpayWebhookRoute
+  '/api/payment-status': typeof ApiPaymentStatusRoute
   '/api/verify-payment': typeof ApiVerifyPaymentRoute
 }
 export interface FileRoutesById {
@@ -151,6 +167,8 @@ export interface FileRoutesById {
   '/voice-agents': typeof VoiceAgentsRoute
   '/websites': typeof WebsitesRoute
   '/api/create-order': typeof ApiCreateOrderRoute
+  '/api/razorpay-webhook': typeof ApiRazorpayWebhookRoute
+  '/api/payment-status': typeof ApiPaymentStatusRoute
   '/api/verify-payment': typeof ApiVerifyPaymentRoute
 }
 export interface FileRouteTypes {
@@ -170,6 +188,8 @@ export interface FileRouteTypes {
     | '/voice-agents'
     | '/websites'
     | '/api/create-order'
+    | '/api/razorpay-webhook'
+    | '/api/payment-status'
     | '/api/verify-payment'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -187,6 +207,8 @@ export interface FileRouteTypes {
     | '/voice-agents'
     | '/websites'
     | '/api/create-order'
+    | '/api/razorpay-webhook'
+    | '/api/payment-status'
     | '/api/verify-payment'
   id:
     | '__root__'
@@ -204,6 +226,8 @@ export interface FileRouteTypes {
     | '/voice-agents'
     | '/websites'
     | '/api/create-order'
+    | '/api/razorpay-webhook'
+    | '/api/payment-status'
     | '/api/verify-payment'
   fileRoutesById: FileRoutesById
 }
@@ -222,6 +246,8 @@ export interface RootRouteChildren {
   VoiceAgentsRoute: typeof VoiceAgentsRoute
   WebsitesRoute: typeof WebsitesRoute
   ApiCreateOrderRoute: typeof ApiCreateOrderRoute
+  ApiRazorpayWebhookRoute: typeof ApiRazorpayWebhookRoute
+  ApiPaymentStatusRoute: typeof ApiPaymentStatusRoute
   ApiVerifyPaymentRoute: typeof ApiVerifyPaymentRoute
 }
 
@@ -325,6 +351,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVerifyPaymentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/payment-status': {
+      id: '/api/payment-status'
+      path: '/api/payment-status'
+      fullPath: '/api/payment-status'
+      preLoaderRoute: typeof ApiPaymentStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/razorpay-webhook': {
+      id: '/api/razorpay-webhook'
+      path: '/api/razorpay-webhook'
+      fullPath: '/api/razorpay-webhook'
+      preLoaderRoute: typeof ApiRazorpayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/create-order': {
       id: '/api/create-order'
       path: '/api/create-order'
@@ -350,6 +390,8 @@ const rootRouteChildren: RootRouteChildren = {
   VoiceAgentsRoute: VoiceAgentsRoute,
   WebsitesRoute: WebsitesRoute,
   ApiCreateOrderRoute: ApiCreateOrderRoute,
+  ApiRazorpayWebhookRoute: ApiRazorpayWebhookRoute,
+  ApiPaymentStatusRoute: ApiPaymentStatusRoute,
   ApiVerifyPaymentRoute: ApiVerifyPaymentRoute,
 }
 export const routeTree = rootRouteImport

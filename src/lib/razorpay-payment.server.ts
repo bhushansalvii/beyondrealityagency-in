@@ -1,5 +1,5 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { WEBSITE_PACKAGE_AMOUNT_PAISE } from "@/lib/razorpay-crypto.server";
+import { WEBSITE_PACKAGE_AMOUNT_PAISE } from "@/lib/pricing";
 
 export type PaymentOrder = {
   id: string;
@@ -14,9 +14,9 @@ export type PaymentOrder = {
 
 const ORDER_COLUMNS =
   "id, amount, currency, status, razorpay_order_id, razorpay_payment_id, status_token, idempotency_key" as const;
-const RAZORPAY_GATEWAY = "https://connector-gateway.lovable.dev/razorpay";
+const RAZORPAY_API = "https://api.razorpay.com/v1";
 
-type GatewayOrder = {
+type ApiOrder = {
   id?: string;
   amount?: number;
   amount_paid?: number;
@@ -24,7 +24,7 @@ type GatewayOrder = {
   status?: string;
 };
 
-type GatewayPayment = {
+type ApiPayment = {
   id?: string;
   order_id?: string;
   amount?: number;
@@ -32,27 +32,26 @@ type GatewayPayment = {
   status?: string;
 };
 
-type GatewayPaymentList = { items?: GatewayPayment[] };
+type ApiPaymentList = { items?: ApiPayment[] };
 
-function gatewayHeaders(): Headers {
-  const lovableApiKey = process.env["LOVABLE_API_KEY"];
-  const connectionKey = process.env["RAZORPAY_CONNECTION_KEY"];
-  if (!lovableApiKey || !connectionKey) throw new Error("Razorpay is not connected");
-
-  return new Headers({
-    Authorization: `Bearer ${lovableApiKey}`,
-    "X-Connection-Api-Key": connectionKey,
-    "Content-Type": "application/json",
-  });
+export function razorpayKeys(): { keyId: string; keySecret: string } {
+  const keyId = process.env["RAZORPAY_KEY_ID"]?.trim();
+  const keySecret = process.env["RAZORPAY_KEY_SECRET"]?.trim();
+  if (!keyId || !keySecret) throw new Error("Razorpay keys are not configured");
+  return { keyId, keySecret };
 }
 
-export async function razorpayGateway<T>(
+export async function razorpayApi<T>(
   path: string,
   options: { method?: "GET" | "POST"; body?: unknown } = {},
 ): Promise<T> {
-  const response = await fetch(`${RAZORPAY_GATEWAY}/${path}`, {
+  const { keyId, keySecret } = razorpayKeys();
+  const response = await fetch(`${RAZORPAY_API}/${path}`, {
     method: options.method ?? "GET",
-    headers: gatewayHeaders(),
+    headers: {
+      Authorization: `Basic ${btoa(`${keyId}:${keySecret}`)}`,
+      "Content-Type": "application/json",
+    },
     ...(options.body === undefined ? {} : { body: JSON.stringify(options.body) }),
   });
 
@@ -154,7 +153,7 @@ export async function ensureStatusToken(order: PaymentOrder): Promise<PaymentOrd
 }
 
 export async function createRazorpayOrder(internalOrderId: string): Promise<string> {
-  const result = await razorpayGateway<{ id?: string }>("orders", {
+  const result = await razorpayApi<{ id?: string }>("orders", {
     method: "POST",
     body: {
       amount: WEBSITE_PACKAGE_AMOUNT_PAISE,
@@ -175,17 +174,21 @@ export async function saveRazorpayOrderId(
     .from("orders")
     .update({ razorpay_order_id: razorpayOrderId })
     .eq("id", internalOrderId)
+    .is("razorpay_order_id", null)
     .select(ORDER_COLUMNS)
-    .single();
-  if (error || !data) throw new Error("Could not attach the payment order");
-  return data;
+    .maybeSingle();
+  if (error) throw new Error("Could not attach the payment order");
+  if (data) return data;
+  const current = await findOrderById(internalOrderId);
+  if (!current?.razorpay_order_id) throw new Error("Could not attach the payment order");
+  return current;
 }
 
 async function getCapturedPayment(
   razorpayOrderId: string,
   claimedPaymentId?: string,
 ): Promise<string | null> {
-  const order = await razorpayGateway<GatewayOrder>(`orders/${encodeURIComponent(razorpayOrderId)}`);
+  const order = await razorpayApi<ApiOrder>(`orders/${encodeURIComponent(razorpayOrderId)}`);
   if (
     order.id !== razorpayOrderId ||
     order.amount !== WEBSITE_PACKAGE_AMOUNT_PAISE ||
@@ -194,11 +197,11 @@ async function getCapturedPayment(
     return null;
   }
 
-  const result = await razorpayGateway<GatewayPaymentList>(
+  const result = await razorpayApi<ApiPaymentList>(
     `orders/${encodeURIComponent(razorpayOrderId)}/payments`,
   );
   const payments = Array.isArray(result.items) ? result.items : [];
-  const matchesOrder = (payment: GatewayPayment) =>
+  const matchesOrder = (payment: ApiPayment) =>
     payment.order_id === razorpayOrderId &&
     payment.amount === WEBSITE_PACKAGE_AMOUNT_PAISE &&
     payment.currency === "INR" &&
@@ -218,7 +221,7 @@ async function getCapturedPayment(
   );
   if (order.status !== "attempted" || !authorized?.id) return null;
 
-  const resultAfterCapture = await razorpayGateway<GatewayPayment>(
+  const resultAfterCapture = await razorpayApi<ApiPayment>(
     `payments/${encodeURIComponent(authorized.id)}/capture`,
     { method: "POST", body: { amount: WEBSITE_PACKAGE_AMOUNT_PAISE, currency: "INR" } },
   );

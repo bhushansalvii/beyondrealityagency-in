@@ -1,6 +1,3 @@
-export const WEBSITE_PACKAGE_PRICE_RUPEES = 9999;
-export const WEBSITE_PACKAGE_AMOUNT_PAISE = WEBSITE_PACKAGE_PRICE_RUPEES * 100;
-
 export async function verifyHmacSha256(
   secret: string,
   message: string,

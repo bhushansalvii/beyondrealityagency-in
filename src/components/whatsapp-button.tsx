@@ -1,4 +1,9 @@
+import { useLocation } from "@tanstack/react-router";
+
 export function WhatsAppButton() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  // Hidden on checkout so a tap near "Pay" cannot open WhatsApp.
+  if (pathname.startsWith("/pricing")) return null;
   return (
     <a
       href="https://wa.me/918805878197"

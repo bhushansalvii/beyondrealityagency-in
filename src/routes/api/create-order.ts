@@ -65,9 +65,20 @@ export const Route = createFileRoute("/api/create-order")({
           });
         } catch (error) {
           console.error("create-order failed", error);
-          return Response.json({ error: "Could not start the payment. Please try again." }, { status: 502 });
+          // TEMPORARY diagnostic: shows why it failed. Never prints key values.
+          const reason = error instanceof Error ? error.message : "unknown";
+          const found = (name: string) => (process.env[name]?.trim() ? "yes" : "NO");
+          return Response.json(
+            {
+              error: `Reason: ${reason} | Key ID: ${found("RAZORPAY_KEY_ID")} | Key Secret: ${found("RAZORPAY_KEY_SECRET")}`,
+            },
+            { status: 502 },
+          );
         }
       },
     },
   },
 });
+
+
+          

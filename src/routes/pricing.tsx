@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { WEBSITE_PACKAGE_PRICE_LABEL } from "@/lib/pricing";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -66,12 +67,63 @@ function loadRazorpay(): Promise<boolean> {
   });
 }
 
+const STORAGE_KEY = "br_payment_token";
+
+function saveToken(token: string | null) {
+  try {
+    if (token) localStorage.setItem(STORAGE_KEY, token);
+    else localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // storage can be blocked (private mode); payment still works
+  }
+}
+
+function readToken() {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
 function PricingPage() {
   const [loading, setLoading] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState({ customer_name: "", email: "", phone: "" });
+  const [paymentId, setPaymentId] = useState("");
+  // Same details = same key, so a retry reuses the same order.
+  const attempt = useRef({ details: "", key: "" });
+
+  const showConfirmed = (id?: string) => {
+    setPaymentId(id ?? "");
+    setConfirmed(true);
+    setLoading(false);
+    setError("");
+  };
+
+  // Restores the confirmation after a refresh, or after an iPhone user returns from a UPI app.
+  useEffect(() => {
+    const check = async () => {
+      const token = readToken();
+      if (!token || document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/payment-status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token }),
+        });
+        const result = await res.json();
+        if (result.status === "confirmed" && readToken() === token) showConfirmed(result.payment_id);
+      } catch {
+        // checked again on the next return to the page
+      }
+    };
+    check();
+    document.addEventListener("visibilitychange", check);
+    return () => document.removeEventListener("visibilitychange", check);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -86,20 +138,28 @@ function PricingPage() {
       const ok = await loadRazorpay();
       if (!ok) throw new Error("Could not load the payment window.");
 
+      const details = {
+        customer_name: form.customer_name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+      };
+      const fingerprint = JSON.stringify(details);
+      if (attempt.current.details !== fingerprint) {
+        attempt.current = { details: fingerprint, key: crypto.randomUUID() };
+      }
+
       const orderRes = await fetch("/api/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customer_name: form.customer_name.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim(),
-        }),
+        body: JSON.stringify({ ...details, idempotency_key: attempt.current.key }),
       });
       const order = await orderRes.json();
       if (!orderRes.ok) throw new Error(order.error || "Could not start the payment.");
+      saveToken(order.status_token);
+      if (order.already_paid) return showConfirmed(order.payment_id);
 
       const rzp = new window.Razorpay({
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || order.key_id,
+        key: order.key_id,
         amount: order.amount,
         currency: "INR",
         name: "Beyond Reality Agency",
@@ -127,13 +187,12 @@ function PricingPage() {
             });
             const result = await verifyRes.json();
             if (result.verified) {
-              setConfirmed(true);
-              setError("");
+              showConfirmed(result.payment_id);
             } else {
-              setError("Payment verification failed. Please contact us on WhatsApp.");
+              setError("We could not confirm your payment yet. If money was debited, do not pay again. Contact us on WhatsApp.");
             }
           } catch {
-            setError("Payment verification failed. Please contact us on WhatsApp.");
+            setError("We could not confirm your payment yet. If money was debited, do not pay again. Contact us on WhatsApp.");
           } finally {
             setLoading(false);
           }
@@ -183,7 +242,7 @@ function PricingPage() {
                     ₹50,000
                   </div>
                   <div className="flex items-end gap-3">
-                    <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">₹7699</span>
+                    <span className="font-display text-6xl font-bold text-aurora sm:text-7xl">{WEBSITE_PACKAGE_PRICE_LABEL}</span>
                     <span className="pb-3 text-sm text-muted-foreground">one-time</span>
                   </div>
                 </div>
@@ -207,6 +266,19 @@ function PricingPage() {
                     <p className="mt-2 text-sm text-muted-foreground">
                       Thank you! We'll be in touch shortly on WhatsApp and email.
                     </p>
+                    {paymentId && <p className="mt-2 break-all text-xs text-muted-foreground">Payment ID: {paymentId}</p>}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        saveToken(null);
+                        attempt.current = { details: "", key: "" };
+                        setConfirmed(false);
+                        setShowForm(false);
+                      }}
+                      className="mt-4 text-xs underline text-muted-foreground"
+                    >
+                      Start a new order
+                    </button>
                   </div>
                 ) : !showForm ? (
                   <button
@@ -246,7 +318,7 @@ function PricingPage() {
                       disabled={loading}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-4 text-base font-semibold text-white shadow-glow-magenta transition hover:scale-[1.02] disabled:opacity-60"
                     >
-                      {loading ? "Processing..." : "Pay ₹9,999 securely"}
+                      {loading ? "Processing..." : `Pay ${WEBSITE_PACKAGE_PRICE_LABEL} securely`}
                     </button>
                   </form>
                 )}

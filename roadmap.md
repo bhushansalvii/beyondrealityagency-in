@@ -1,4 +1,5 @@
-- [ ] Diagnose the current order-creation failure and align the checkout amount.
-- [ ] Harden order creation and backend payment verification.
-- [ ] Add signed, idempotent webhook updates and a refresh-safe payment-status page.
-- [ ] Run relevant checks and report remaining Razorpay configuration needed for live use.
+- [x] Confirm scope: harden Beyond Reality’s existing ₹9,999 Razorpay checkout only; skip clinic bookings and holidays.
+- [ ] Link Razorpay and align the checkout display with the server price.
+- [ ] Harden order creation and verify payment against Razorpay’s captured status, order, amount, and currency.
+- [ ] Add signed duplicate-safe webhook handling and refresh-safe payment status.
+- [ ] Verify checkout behavior, fix remaining preview errors, and report any live-payment setup still needed.

@@ -1,72 +1,72 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { WEBSITE_PACKAGE_AMOUNT_PAISE } from "@/lib/pricing";
 
 const schema = z.object({
   customer_name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(255),
   phone: z.string().trim().min(6).max(20),
+  idempotency_key: z.string().uuid(),
 });
-
-const AMOUNT = 999900;
 
 export const Route = createFileRoute("/api/create-order")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const parsed = schema.safeParse(await request.json());
+        const parsed = schema.safeParse(await request.json().catch(() => null));
         if (!parsed.success) {
-          return Response.json({ error: "Invalid details" }, { status: 400 });
+          return Response.json({ error: "Please check your details." }, { status: 400 });
         }
 
-        const keyId = process.env["RAZORPAY_KEY_ID"];
-        const keySecret = process.env["RAZORPAY_KEY_SECRET"];
-        if (!keyId || !keySecret) {
-          return Response.json({ error: "Payments not configured" }, { status: 500 });
+        try {
+          const payments = await import("@/lib/razorpay-payment.server");
+          const { keyId } = payments.razorpayKeys();
+
+          let order = await payments.findOrderByIdempotencyKey(parsed.data.idempotency_key);
+          if (!order) {
+            try {
+              order = await payments.createPendingOrder({
+                ...parsed.data,
+                status_token: crypto.randomUUID(),
+              });
+            } catch (error) {
+              if (!(error instanceof Error) || error.message !== "ORDER_ALREADY_EXISTS") throw error;
+              order = await payments.findOrderByIdempotencyKey(parsed.data.idempotency_key);
+              if (!order) throw error;
+            }
+          }
+          order = await payments.ensureStatusToken(order);
+
+          if (!order.razorpay_order_id) {
+            const razorpayOrderId = await payments.createRazorpayOrder(order.id);
+            order = await payments.saveRazorpayOrderId(order.id, razorpayOrderId);
+          } else {
+            // A retry: never charge twice for an order that is already paid.
+            const result = await payments.reconcilePaymentOrder(order);
+            if (result.verified) {
+              return Response.json({
+                already_paid: true,
+                payment_id: result.paymentId,
+                status_token: order.status_token,
+              });
+            }
+          }
+
+          if (order.amount !== WEBSITE_PACKAGE_AMOUNT_PAISE) {
+            return Response.json({ error: "The price changed. Please refresh the page." }, { status: 409 });
+          }
+
+          return Response.json({
+            order_id: order.razorpay_order_id,
+            id: order.id,
+            key_id: keyId,
+            amount: order.amount,
+            status_token: order.status_token,
+          });
+        } catch (error) {
+          console.error("create-order failed", error);
+          return Response.json({ error: "Could not start the payment. Please try again." }, { status: 502 });
         }
-
-        const res = await fetch("https://api.razorpay.com/v1/orders", {
-          method: "POST",
-          headers: {
-            Authorization: `Basic ${btoa(`${keyId}:${keySecret}`)}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            amount: AMOUNT,
-            currency: "INR",
-            receipt: `rcpt_${Date.now()}`,
-          }),
-        });
-
-        const order = (await res.json()) as { id?: string; error?: unknown };
-        if (!res.ok || !order.id) {
-          return Response.json({ error: "Could not create payment order" }, { status: 502 });
-        }
-
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data, error } = await supabaseAdmin
-          .from("orders")
-          .insert({
-            customer_name: parsed.data.customer_name,
-            email: parsed.data.email,
-            phone: parsed.data.phone,
-            service: "Website Package",
-            amount: AMOUNT,
-            razorpay_order_id: order.id,
-            status: "pending",
-          })
-          .select("id")
-          .single();
-
-        if (error || !data) {
-          return Response.json({ error: "Could not save your order" }, { status: 500 });
-        }
-
-        return Response.json({
-          order_id: order.id,
-          id: data.id,
-          key_id: keyId,
-          amount: AMOUNT,
-        });
       },
     },
   },

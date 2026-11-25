@@ -12,57 +12,36 @@ export const Route = createFileRoute("/api/verify-payment")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const parsed = schema.safeParse(await request.json());
+        const parsed = schema.safeParse(await request.json().catch(() => null));
         if (!parsed.success) {
           return Response.json({ verified: false, error: "Invalid request" }, { status: 400 });
         }
         const { razorpay_order_id, razorpay_payment_id, razorpay_signature, id } = parsed.data;
 
-        const keySecret = process.env["RAZORPAY_KEY_SECRET"];
-        if (!keySecret) {
-          return Response.json({ verified: false, error: "Payments not configured" }, { status: 500 });
-        }
+        try {
+          const payments = await import("@/lib/razorpay-payment.server");
+          const { verifyHmacSha256 } = await import("@/lib/razorpay-crypto.server");
 
-        const encoder = new TextEncoder();
-        const key = await crypto.subtle.importKey(
-          "raw",
-          encoder.encode(keySecret),
-          { name: "HMAC", hash: "SHA-256" },
-          false,
-          ["sign"],
-        );
-        const sigBytes = await crypto.subtle.sign(
-          "HMAC",
-          key,
-          encoder.encode(`${razorpay_order_id}|${razorpay_payment_id}`),
-        );
-        const expected = Array.from(new Uint8Array(sigBytes))
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
+          const order = await payments.findOrderById(id);
+          if (!order || order.razorpay_order_id !== razorpay_order_id) {
+            return Response.json({ verified: false, error: "Order not found" }, { status: 404 });
+          }
+          const valid = await verifyHmacSha256(
+            payments.razorpayKeys().keySecret,
+            `${order.razorpay_order_id}|${razorpay_payment_id}`,
+            razorpay_signature,
+          );
+          if (!valid) {
+            return Response.json({ verified: false, error: "Signature mismatch" }, { status: 400 });
+          }
 
-        if (expected.length !== razorpay_signature.length) {
-          return Response.json({ verified: false, error: "Signature mismatch" }, { status: 400 });
+          // Confirms with Razorpay that the money is captured, for the right amount.
+          const result = await payments.reconcilePaymentOrder(order, razorpay_payment_id);
+          return Response.json({ verified: result.verified, payment_id: result.paymentId });
+        } catch (error) {
+          console.error("verify-payment failed", error);
+          return Response.json({ verified: false, error: "Could not confirm yet" }, { status: 502 });
         }
-        let diff = 0;
-        for (let i = 0; i < expected.length; i++) {
-          diff |= expected.charCodeAt(i) ^ razorpay_signature.charCodeAt(i);
-        }
-        if (diff !== 0) {
-          return Response.json({ verified: false, error: "Signature mismatch" }, { status: 400 });
-        }
-
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { error } = await supabaseAdmin
-          .from("orders")
-          .update({ status: "confirmed", razorpay_payment_id })
-          .eq("id", id)
-          .eq("razorpay_order_id", razorpay_order_id);
-
-        if (error) {
-          return Response.json({ verified: false, error: "Could not confirm order" }, { status: 500 });
-        }
-
-        return Response.json({ verified: true });
       },
     },
   },

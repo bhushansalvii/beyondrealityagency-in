@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
-const schema = z.object({ token: z.string().uuid() });
+// The token is the Razorpay order ID. No customer details are returned.
+const schema = z.object({ token: z.string().regex(/^order_[A-Za-z0-9]+$/) });
 
-// Private lookup by random token. Returns no customer details.
 export const Route = createFileRoute("/api/payment-status")({
   server: {
     handlers: {
@@ -13,9 +13,7 @@ export const Route = createFileRoute("/api/payment-status")({
 
         try {
           const payments = await import("@/lib/razorpay-payment.server");
-          const order = await payments.findOrderByStatusToken(parsed.data.token);
-          if (!order) return Response.json({ error: "Not found" }, { status: 404 });
-          const result = await payments.reconcilePaymentOrder(order);
+          const result = await payments.checkPayment(parsed.data.token);
           return Response.json(
             { status: result.verified ? "confirmed" : "pending", payment_id: result.paymentId },
             { headers: { "Cache-Control": "no-store" } },

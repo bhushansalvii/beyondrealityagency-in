@@ -1,5 +1,5 @@
-- [x] Confirm scope: harden Beyond Reality’s existing ₹9,999 Razorpay checkout only; skip clinic bookings and holidays.
-- [ ] Link Razorpay and align the checkout display with the server price.
-- [ ] Harden order creation and verify payment against Razorpay’s captured status, order, amount, and currency.
-- [ ] Add signed duplicate-safe webhook handling and refresh-safe payment status.
-- [ ] Verify checkout behavior, fix remaining preview errors, and report any live-payment setup still needed.
+- [x] Replace Razorpay live key ID and secret through the secure form; never expose values.
+- [x] Create a ₹1 Razorpay order (100 paise) without charging a payment or using a database.
+- [x] Check beyondrealityagency.xyz; it is not connected as a custom domain in this project, and Cloudflare blocks direct endpoint verification.
+- [ ] Republish the updated secrets after a fresh security scan; the scan is stale and the user prohibited backend/database checks.
+- [x] Apply the required package security update and verify the project remains buildable.

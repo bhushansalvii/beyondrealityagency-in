@@ -9,77 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WebsitesRouteImport } from './routes/websites'
-import { Route as VoiceAgentsRouteImport } from './routes/voice-agents'
-import { Route as VideoProductionRouteImport } from './routes/video-production'
-import { Route as UgcAdsRouteImport } from './routes/ugc-ads'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as LogoDesignRouteImport } from './routes/logo-design'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as ChatbotsRouteImport } from './routes/chatbots'
-import { Route as AutomationRouteImport } from './routes/automation'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiVerifyPaymentRouteImport } from './routes/api/verify-payment'
-import { Route as ApiRazorpayWebhookRouteImport } from './routes/api/razorpay-webhook'
-import { Route as ApiPaymentStatusRouteImport } from './routes/api/payment-status'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AutomationRouteImport } from './routes/automation'
+import { Route as ChatbotsRouteImport } from './routes/chatbots'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as LogoDesignRouteImport } from './routes/logo-design'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as UgcAdsRouteImport } from './routes/ugc-ads'
+import { Route as VideoProductionRouteImport } from './routes/video-production'
+import { Route as VoiceAgentsRouteImport } from './routes/voice-agents'
+import { Route as WebsitesRouteImport } from './routes/websites'
 import { Route as ApiCreateOrderRouteImport } from './routes/api/create-order'
+import { Route as ApiPaymentStatusRouteImport } from './routes/api/payment-status'
+import { Route as ApiRazorpayWebhookRouteImport } from './routes/api/razorpay-webhook'
+import { Route as ApiVerifyPaymentRouteImport } from './routes/api/verify-payment'
 
-const WebsitesRoute = WebsitesRouteImport.update({
-  id: '/websites',
-  path: '/websites',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VoiceAgentsRoute = VoiceAgentsRouteImport.update({
-  id: '/voice-agents',
-  path: '/voice-agents',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VideoProductionRoute = VideoProductionRouteImport.update({
-  id: '/video-production',
-  path: '/video-production',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UgcAdsRoute = UgcAdsRouteImport.update({
-  id: '/ugc-ads',
-  path: '/ugc-ads',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LogoDesignRoute = LogoDesignRouteImport.update({
-  id: '/logo-design',
-  path: '/logo-design',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChatbotsRoute = ChatbotsRouteImport.update({
-  id: '/chatbots',
-  path: '/chatbots',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AutomationRoute = AutomationRouteImport.update({
-  id: '/automation',
-  path: '/automation',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -87,19 +37,64 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AutomationRoute = AutomationRouteImport.update({
+  id: '/automation',
+  path: '/automation',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiVerifyPaymentRoute = ApiVerifyPaymentRouteImport.update({
-  id: '/api/verify-payment',
-  path: '/api/verify-payment',
+const ChatbotsRoute = ChatbotsRouteImport.update({
+  id: '/chatbots',
+  path: '/chatbots',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiRazorpayWebhookRoute = ApiRazorpayWebhookRouteImport.update({
-  id: '/api/razorpay-webhook',
-  path: '/api/razorpay-webhook',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogoDesignRoute = LogoDesignRouteImport.update({
+  id: '/logo-design',
+  path: '/logo-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UgcAdsRoute = UgcAdsRouteImport.update({
+  id: '/ugc-ads',
+  path: '/ugc-ads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoProductionRoute = VideoProductionRouteImport.update({
+  id: '/video-production',
+  path: '/video-production',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VoiceAgentsRoute = VoiceAgentsRouteImport.update({
+  id: '/voice-agents',
+  path: '/voice-agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebsitesRoute = WebsitesRouteImport.update({
+  id: '/websites',
+  path: '/websites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCreateOrderRoute = ApiCreateOrderRouteImport.update({
+  id: '/api/create-order',
+  path: '/api/create-order',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPaymentStatusRoute = ApiPaymentStatusRouteImport.update({
@@ -107,9 +102,14 @@ const ApiPaymentStatusRoute = ApiPaymentStatusRouteImport.update({
   path: '/api/payment-status',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiCreateOrderRoute = ApiCreateOrderRouteImport.update({
-  id: '/api/create-order',
-  path: '/api/create-order',
+const ApiRazorpayWebhookRoute = ApiRazorpayWebhookRouteImport.update({
+  id: '/api/razorpay-webhook',
+  path: '/api/razorpay-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVerifyPaymentRoute = ApiVerifyPaymentRouteImport.update({
+  id: '/api/verify-payment',
+  path: '/api/verify-payment',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -253,81 +253,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/websites': {
-      id: '/websites'
-      path: '/websites'
-      fullPath: '/websites'
-      preLoaderRoute: typeof WebsitesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/voice-agents': {
-      id: '/voice-agents'
-      path: '/voice-agents'
-      fullPath: '/voice-agents'
-      preLoaderRoute: typeof VoiceAgentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/video-production': {
-      id: '/video-production'
-      path: '/video-production'
-      fullPath: '/video-production'
-      preLoaderRoute: typeof VideoProductionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ugc-ads': {
-      id: '/ugc-ads'
-      path: '/ugc-ads'
-      fullPath: '/ugc-ads'
-      preLoaderRoute: typeof UgcAdsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/logo-design': {
-      id: '/logo-design'
-      path: '/logo-design'
-      fullPath: '/logo-design'
-      preLoaderRoute: typeof LogoDesignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chatbots': {
-      id: '/chatbots'
-      path: '/chatbots'
-      fullPath: '/chatbots'
-      preLoaderRoute: typeof ChatbotsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/automation': {
-      id: '/automation'
-      path: '/automation'
-      fullPath: '/automation'
-      preLoaderRoute: typeof AutomationRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -337,25 +267,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/automation': {
+      id: '/automation'
+      path: '/automation'
+      fullPath: '/automation'
+      preLoaderRoute: typeof AutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/verify-payment': {
-      id: '/api/verify-payment'
-      path: '/api/verify-payment'
-      fullPath: '/api/verify-payment'
-      preLoaderRoute: typeof ApiVerifyPaymentRouteImport
+    '/chatbots': {
+      id: '/chatbots'
+      path: '/chatbots'
+      fullPath: '/chatbots'
+      preLoaderRoute: typeof ChatbotsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/razorpay-webhook': {
-      id: '/api/razorpay-webhook'
-      path: '/api/razorpay-webhook'
-      fullPath: '/api/razorpay-webhook'
-      preLoaderRoute: typeof ApiRazorpayWebhookRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logo-design': {
+      id: '/logo-design'
+      path: '/logo-design'
+      fullPath: '/logo-design'
+      preLoaderRoute: typeof LogoDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ugc-ads': {
+      id: '/ugc-ads'
+      path: '/ugc-ads'
+      fullPath: '/ugc-ads'
+      preLoaderRoute: typeof UgcAdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-production': {
+      id: '/video-production'
+      path: '/video-production'
+      fullPath: '/video-production'
+      preLoaderRoute: typeof VideoProductionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/voice-agents': {
+      id: '/voice-agents'
+      path: '/voice-agents'
+      fullPath: '/voice-agents'
+      preLoaderRoute: typeof VoiceAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/websites': {
+      id: '/websites'
+      path: '/websites'
+      fullPath: '/websites'
+      preLoaderRoute: typeof WebsitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/create-order': {
+      id: '/api/create-order'
+      path: '/api/create-order'
+      fullPath: '/api/create-order'
+      preLoaderRoute: typeof ApiCreateOrderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/payment-status': {
@@ -365,11 +358,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPaymentStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/create-order': {
-      id: '/api/create-order'
-      path: '/api/create-order'
-      fullPath: '/api/create-order'
-      preLoaderRoute: typeof ApiCreateOrderRouteImport
+    '/api/razorpay-webhook': {
+      id: '/api/razorpay-webhook'
+      path: '/api/razorpay-webhook'
+      fullPath: '/api/razorpay-webhook'
+      preLoaderRoute: typeof ApiRazorpayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/verify-payment': {
+      id: '/api/verify-payment'
+      path: '/api/verify-payment'
+      fullPath: '/api/verify-payment'
+      preLoaderRoute: typeof ApiVerifyPaymentRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
